@@ -1,0 +1,30 @@
+{
+  "name": "adminlte-django-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "sass": "^1.108.2",
+    "vite": "^8.3.8"
+  },
+  "dependencies": {
+    "@fullcalendar/core": "^6.1.22",
+    "@fullcalendar/daygrid": "^6.1.22",
+    "@fullcalendar/interaction": "^6.1.22",
+    "@fullcalendar/list": "^6.1.22",
+    "@fullcalendar/timegrid": "^6.1.22",
+    "@popperjs/core": "^2.11.8",
+    "admin-lte": "^4.10.2",
+    "bootstrap": "^5.3.9",
+    "bootstrap-icons": "^1.13.2",
+    "chart.js": "^4.6.1",
+    "jsvectormap": "^1.7.0",
+    "overlayscrollbars": "^2.17.0",
+    "quill": "^2.0.3",
+    "sortablejs": "^1.15.7",
+    "tabulator-tables": "^6.7.1"
+  }
+}

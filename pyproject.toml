@@ -1,0 +1,30 @@
+[project]
+name = "demo"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "0xkagema", email = "reecejames934@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "adminlte-django>=0.3.3",
+    "crispy-bootstrap5>=2026.9",
+    "django>=6.1.4",
+    "django-allauth>=65.23.1",
+    "django-components>=0.152.1",
+    "django-crispy-forms>=2.7",
+    "django-environ>=0.14.0",
+    "django-filter>=26.2",
+    "django-tables2>=3.0.1",
+    "django-vite>=3.2.0",
+    "gunicorn>=27.0.1",
+    "whitenoise>=6.12.0",
+]
+
+[project.scripts]
+demo = "demo:main"
+
+[build-system]
+requires = ["uv_build>=0.12.10,<0.13.0"]
+build-backend = "uv_build"
