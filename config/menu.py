@@ -5,7 +5,18 @@ Every internal item uses `route:` (a named URL reversed by HrefFilter) rather
 than a hardcoded path — the Django-idiomatic way; active-state detection still
 works automatically (ActiveFilter derives patterns from the resolved href)."""
 
+from crum import get_current_user
+
 _circle = "bi bi-circle"
+
+
+def get_current_user_names():
+    """Get the current user's first and last name."""
+    user = get_current_user()
+    print(f"Current user: {user}")
+    if user:
+        return f"{user.first_name} {user.last_name}"
+    return "Guest"
 
 
 def _is_staff(request) -> bool:
@@ -57,15 +68,15 @@ ADMINLTE_MENU = [
     #         {"text": "Layout RTL", "route": "layout_layout_rtl", "icon": _circle},
     #     ],
     # },
-    # {
-    #     "text": "UI Elements",
-    #     "icon": "bi bi-tree-fill",
-    #     "submenu": [
-    #         {"text": "General", "route": "UI_general", "icon": _circle},
-    #         {"text": "Icons", "route": "UI_icons", "icon": _circle},
-    #         {"text": "Timeline", "route": "UI_timeline", "icon": _circle},
-    #     ],
-    # },
+    {
+        "text": "UI Elements",
+        "icon": "bi bi-tree-fill",
+        "submenu": [
+            {"text": "General", "route": "UI_general", "icon": _circle},
+            {"text": "Icons", "route": "UI_icons", "icon": _circle},
+            {"text": "Timeline", "route": "UI_timeline", "icon": _circle},
+        ],
+    },
     # {
     #     "text": "Mailbox",
     #     "icon": "bi bi-envelope",
@@ -227,12 +238,12 @@ NAVBAR_NOTIFICATIONS = {
 
 USERMENU = {
     "image": "adminlte/img/user2-160x160.jpg",
-    "name": "Alexander Pierce",
-    "description": "Web Developer",
-    "since": "Member since Nov. 2023",
-    "stats": [
-        {"label": "Followers", "url": "#"},
-        {"label": "Sales", "url": "#"},
-        {"label": "Friends", "url": "#"},
-    ],
+    "name": get_current_user_names(),
+    # "description": "Web Developer",
+    # "since": "Member since Nov. 2023",
+    # "stats": [
+    #     {"label": "Followers", "url": "#"},
+    #     {"label": "Sales", "url": "#"},
+    #     {"label": "Friends", "url": "#"},
+    # ],
 }

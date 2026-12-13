@@ -5,16 +5,30 @@ requires-python = ">=3.12"
 [[package]]
 name = "adminlte-django"
 version = "0.3.3"
-source = { registry = "https://pypi.org/simple" }
+source = { directory = "/home/kagema/Desktop/Coding/adminlte-django" }
 dependencies = [
     { name = "django" },
     { name = "django-components" },
+    { name = "django-htmx" },
     { name = "django-vite" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/4c/17/80758578fbd45caa81824d701f7f88ecb57b7baae6f9979fdcdba88b4a7a/adminlte_django-0.3.3.tar.gz", hash = "sha256:9490c7172fbfa28dbc49c6746fe43a6f11558477679329f8ad30bfd9695b8cae", size = 6029943, upload-time = "2026-11-17T11:42:42.497Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/a5/99/69498abe5ea928c6a871e554c1e0e34cc689e18ca5a95bd2d674d33a5f2e/adminlte_django-0.3.3-py3-none-any.whl", hash = "sha256:87047b80a5337cfed91c78f1bafdec553441d1d044766cac5aec6c7aff5174c0", size = 604251, upload-time = "2026-11-17T11:42:40.299Z" },
+
+[package.metadata]
+requires-dist = [
+    { name = "crispy-bootstrap5", marker = "extra == 'crispy'", specifier = ">=2026.3" },
+    { name = "django", specifier = ">=6.0" },
+    { name = "django-allauth", marker = "extra == 'allauth'", specifier = ">=65.18" },
+    { name = "django-components", specifier = ">=0.150,<0.153" },
+    { name = "django-crispy-forms", marker = "extra == 'crispy'", specifier = ">=2.6" },
+    { name = "django-filter", marker = "extra == 'tables'", specifier = ">=25.2" },
+    { name = "django-htmx", specifier = ">=1.29.0" },
+    { name = "django-tables2", marker = "extra == 'tables'", specifier = ">=3.0" },
+    { name = "django-vite", specifier = ">=3.1,<4.0" },
+    { name = "mkdocs-material", marker = "extra == 'docs'", specifier = ">=9.7" },
+    { name = "pytest", marker = "extra == 'test'", specifier = ">=9.0" },
+    { name = "pytest-django", marker = "extra == 'test'", specifier = ">=4.12" },
 ]
+provides-extras = ["test", "tables", "crispy", "allauth", "docs"]
 
 [[package]]
 name = "asgiref"
@@ -49,8 +63,10 @@ dependencies = [
     { name = "django-allauth" },
     { name = "django-components" },
     { name = "django-crispy-forms" },
+    { name = "django-crum" },
     { name = "django-environ" },
     { name = "django-filter" },
+    { name = "django-htmx" },
     { name = "django-tables2" },
     { name = "django-vite" },
     { name = "gunicorn" },
@@ -59,14 +75,16 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "adminlte-django", specifier = ">=0.3.3" },
+    { name = "adminlte-django", directory = "/home/kagema/Desktop/Coding/adminlte-django" },
     { name = "crispy-bootstrap5", specifier = ">=2026.9" },
     { name = "django", specifier = ">=6.1.4" },
     { name = "django-allauth", specifier = ">=65.23.1" },
     { name = "django-components", specifier = ">=0.152.1" },
     { name = "django-crispy-forms", specifier = ">=2.7" },
+    { name = "django-crum", specifier = ">=0.7.9" },
     { name = "django-environ", specifier = ">=0.14.0" },
     { name = "django-filter", specifier = ">=26.2" },
+    { name = "django-htmx", specifier = ">=1.29.0" },
     { name = "django-tables2", specifier = ">=3.0.1" },
     { name = "django-vite", specifier = ">=3.2.0" },
     { name = "gunicorn", specifier = ">=27.0.1" },
@@ -127,6 +145,18 @@ wheels = [
 ]
 
 [[package]]
+name = "django-crum"
+version = "0.7.9"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "django" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/34/1d/c56588f67130aeef8828e47535e8551337d2ae02f91f1414da61bc5e49fb/django-crum-0.7.9.tar.gz", hash = "sha256:65e9bc0f070a663fafc4d9e357f45fd4e6f01838b20a9e2fb7670f5706754288", size = 5168, upload-time = "2020-11-10T17:15:35.124Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/cd/f9/8fad70a3bd011a6be7c5c6067278f006a25341eb39d901fbda307e26804c/django_crum-0.7.9-py2.py3-none-any.whl", hash = "sha256:037cc8b822975bb1d41cd24269b59a512cc77448fadc3f34ab9a17b229b4b471", size = 4714, upload-time = "2020-11-10T17:15:33.781Z" },
+]
+
+[[package]]
 name = "django-environ"
 version = "0.14.0"
 source = { registry = "https://pypi.org/simple" }
@@ -145,6 +175,19 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/07/ee/c0f950fe24f3e0b69d054ad957f9229632b50bdc78e968f966d8b4efe16a/django_filter-26.2.tar.gz", hash = "sha256:fd5cc83995fbe9f5f07fb5dcda16fde0f04de1ecf8ef82628b6c0ec921b751af", size = 144828, upload-time = "2026-10-03T12:01:01.007Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/4a/92/6b098caa5b980a9d13a8db4825b7670410fa572e9195e39648f7700f2a37/django_filter-26.2-py3-none-any.whl", hash = "sha256:df8f737841d6359df00b84dda9b5ab59067fe60292091f1bdae1e3e6281cedb0", size = 94077, upload-time = "2026-10-03T12:00:59.162Z" },
+]
+
+[[package]]
+name = "django-htmx"
+version = "1.29.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "asgiref" },
+    { name = "django" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/66/cc/b0619004ed73a4a2bfa50d14b00a8228407b01994df73613584523ab3056/django_htmx-1.29.0.tar.gz", hash = "sha256:337dfa35b8da13fd68bf968f2b9cc9a4144a4e71f06c204d7ff10f7343988102", size = 204340, upload-time = "2026-08-05T23:42:09.457Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ec/72/1f5f35d719b355e5c051378ae4859586f59c9db08708f02fea358376c130/django_htmx-1.29.0-py3-none-any.whl", hash = "sha256:0ec5be1645ed71e6787bd75e0250624f00274ac3bb1730f07b6629a95688929b", size = 224954, upload-time = "2026-08-05T23:42:08.142Z" },
 ]
 
 [[package]]

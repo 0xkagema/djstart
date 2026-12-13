@@ -64,6 +64,7 @@ INSTALLED_APPS = [
     "django_vite",
     "django_tables2",
     "django_filters",
+    "django_htmx",
     "crispy_forms",
     "crispy_bootstrap5",
     "allauth",
@@ -79,10 +80,12 @@ MIDDLEWARE = [
     "django.middleware.locale.LocaleMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
+    "django_htmx.middleware.HtmxMiddleware",  # django-htmx
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "allauth.account.middleware.AccountMiddleware",
+    "crum.CurrentRequestUserMiddleware",
 ]
 
 AUTHENTICATION_BACKENDS = [
@@ -213,12 +216,11 @@ DJANGO_VITE = {
 }
 
 
-LOGIN_URL = "login"
-LOGIN_REDIRECT_URL = "dashboard"
-LOGOUT_REDIRECT_URL = "login"
-# Public demo: every visitor starts logged out — the session ends when the
-# browser closes, so a shared/bookmarked demo never resumes another visit.
-SESSION_EXPIRE_AT_BROWSER_CLOSE = True
+LOGIN_URL = "account_login"
+LOGIN_REDIRECT_URL = "home:index"
+LOGOUT_REDIRECT_URL = "account_login"
+LOGOUT_URL = "account_logout"
+
 
 # Theme every django-tables2 table with the AdminLTE card wrapper.
 DJANGO_TABLES2_TEMPLATE = "django_tables2/adminlte.html"
@@ -252,8 +254,6 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # --- AdminLTE configuration (mirrors config/adminlte.php and the HTML demo) ---
 from config.menu import (
     ADMINLTE_MENU,
-    NAVBAR_MESSAGES,
-    NAVBAR_NOTIFICATIONS,
     USERMENU,
 )  # noqa: E402
 
@@ -263,10 +263,12 @@ ADMINLTE = {
     "logo_alt_text": "DjStarter",
     "sidebar_docs_url": None,
     "menu": ADMINLTE_MENU,
-    "navbar_messages": NAVBAR_MESSAGES,
-    "navbar_notifications": NAVBAR_NOTIFICATIONS,
+    # "navbar_messages": NAVBAR_MESSAGES,
+    # "navbar_notifications": NAVBAR_NOTIFICATIONS,
     "usermenu": USERMENU,
-    "language_switcher": True,  # topbar dropdown -> django.views.i18n.set_language
+    "language_switcher": False,  # topbar dropdown -> django.views.i18n.set_language
+    "navbar_search": False,
+    "navbar_fullscreen": True,  # hide/show the fullscreen button in the topbar
     "footer_left": "DjStarter",
     "footer_right": "All rights reserved.",
 }
