@@ -8,12 +8,12 @@ works automatically (ActiveFilter derives patterns from the resolved href)."""
 from crum import get_current_user
 
 _circle = "bi bi-circle"
+_list = "bi bi-justify-right"
 
 
 def get_current_user_names():
     """Get the current user's first and last name."""
     user = get_current_user()
-    print(f"Current user: {user}")
     if user:
         return f"{user.first_name} {user.last_name}"
     return "Guest"
@@ -25,179 +25,310 @@ def _is_staff(request) -> bool:
 
 
 ADMINLTE_MENU = [
+    # --------------------------------------------------
+    # OVERVIEW
+    # --------------------------------------------------
     {
         "text": "Dashboard",
-        "icon": "bi bi-speedometer",
-        # "submenu": [
-        #     {"text": "Dashboard v1", "route": "dashboard", "icon": _circle},
-        #     {"text": "Dashboard v2", "route": "index2", "icon": _circle},
-        #     {"text": "Dashboard v3", "route": "index3", "icon": _circle},
-        # ],
+        "route": "home:dashboard",
+        "icon": "bi bi-speedometer2",
     },
-    # {"text": "Theme Generate", "route": "generate_theme", "icon": "bi bi-palette"},
-    # {"text": "Components", "route": "components_v2", "icon": "bi bi-puzzle", "label": "NEW", "label_color": "success"},
-    # {"text": "Messages + Pagination", "route": "native_demo", "icon": "bi bi-bell"},
-    # {"text": "Native Form", "route": "native_form", "icon": "bi bi-input-cursor-text", "label": "NEW", "label_color": "success"},
-    # {"text": "Contacts (CRUD)", "route": "crud:contact_list", "icon": "bi bi-person-rolodex"},
-    # {"text": "Projects", "route": "crud:project_list", "icon": "bi bi-kanban"},
-    # {
-    #     "text": "Widgets",
-    #     "icon": "bi bi-box-seam-fill",
-    #     "submenu": [
-    #         {"text": "Small Box", "route": "widgets_small_box", "icon": _circle},
-    #         {"text": "info Box", "route": "widgets_info_box", "icon": _circle},
-    #         {"text": "Cards", "route": "widgets_cards", "icon": _circle},
-    #     ],
-    # },
-    # {
-    #     "text": "Layout Options",
-    #     "icon": "bi bi-clipboard-fill",
-    #     "label": 7,
-    #     "label_color": "secondary",
-    #     "submenu": [
-    #         {"text": "Default Sidebar", "route": "layout_unfixed_sidebar", "icon": _circle},
-    #         {"text": "Fixed Sidebar", "route": "layout_fixed_sidebar", "icon": _circle},
-    #         {"text": "Fixed Header", "route": "layout_fixed_header", "icon": _circle},
-    #         {"text": "Fixed Footer", "route": "layout_fixed_footer", "icon": _circle},
-    #         {"text": "Fixed Complete", "route": "layout_fixed_complete", "icon": _circle},
-    #         {"text": "Layout + Custom Area", "route": "layout_layout_custom_area", "icon": _circle},
-    #         {"text": "Sidebar Mini", "route": "layout_sidebar_mini", "icon": _circle},
-    #         {"text": "Sidebar Mini + Collapsed", "route": "layout_collapsed_sidebar", "icon": _circle},
-    #         {"text": "Sidebar Mini + Collapsed + No Hover", "route": "layout_collapsed_sidebar_without_hover", "icon": _circle},
-    #         {"text": "Sidebar Mini + Logo Switch", "route": "layout_logo_switch", "icon": _circle},
-    #         {"text": "Layout RTL", "route": "layout_layout_rtl", "icon": _circle},
-    #     ],
-    # },
+
+    # --------------------------------------------------
+    # SALES & COMMERCE
+    # --------------------------------------------------
     {
-        "text": "UI Elements",
-        "icon": "bi bi-tree-fill",
+        "header": "SALES & COMMERCE",
+    },
+    {
+        "text": "Point of Sale",
+        #"route": "sales:pos",
+        "icon": "bi bi-cart",
+    },
+    {
+        "text": "Sales",
+        "icon": "bi bi-receipt",
         "submenu": [
-            {"text": "General", "route": "UI_general", "icon": _circle},
-            {"text": "Icons", "route": "UI_icons", "icon": _circle},
-            {"text": "Timeline", "route": "UI_timeline", "icon": _circle},
+            {
+                "text": "All Sales",
+                "route": "sales:list",
+                "icon": _list,
+            },
+            {
+                "text": "Quotations",
+                "route": "sales:quotations",
+                "icon": _circle,
+            },
+            {
+                "text": "Invoices",
+                "route": "sales:invoices",
+                "icon": _circle,
+            },
+            {
+                "text": "Returns & Refunds",
+                "route": "sales:returns_and_refunds",
+                "icon": _circle,
+            },
         ],
     },
-    # {
-    #     "text": "Mailbox",
-    #     "icon": "bi bi-envelope",
-    #     "submenu": [
-    #         {"text": "Inbox", "route": "mailbox_inbox", "icon": _circle},
-    #         {"text": "Read Message", "route": "mailbox_read", "icon": _circle},
-    #         {"text": "Compose", "route": "mailbox_compose", "icon": _circle},
-    #     ],
-    # },
-    # {
-    #     "text": "Forms",
-    #     "icon": "bi bi-pencil-square",
-    #     "submenu": [
-    #         {"text": "Elements", "route": "forms_elements", "icon": _circle},
-    #         {"text": "Layout", "route": "forms_layout", "icon": _circle},
-    #         {"text": "Validation", "route": "forms_validation", "icon": _circle},
-    #         {"text": "Wizard", "route": "forms_wizard", "icon": _circle},
-    #     ],
-    # },
-    # {
-    #     "text": "Tables",
-    #     "icon": "bi bi-table",
-    #     "submenu": [
-    #         {"text": "Simple Tables", "route": "tables_simple", "icon": _circle},
-    #         {"text": "Data Tables", "route": "tables_data", "icon": _circle},
-    #     ],
-    # },
-    # {"header": "PAGES"},
-    # {
-    #     "text": "Pages",
-    #     "icon": "bi bi-file-earmark-text",
-    #     "submenu": [
-    #         {"text": "Profile", "route": "pages_profile", "icon": _circle},
-    #         {"text": "Settings", "route": "pages_settings", "icon": _circle},
-    #         {"text": "Invoice", "route": "pages_invoice", "icon": _circle},
-    #         {"text": "Calendar", "route": "pages_calendar", "icon": _circle},
-    #         {"text": "Kanban", "route": "pages_kanban", "icon": _circle},
-    #         {"text": "Chat", "route": "pages_chat", "icon": _circle},
-    #         {"text": "File Manager", "route": "pages_file_manager", "icon": _circle},
-    #         {"text": "Projects", "route": "pages_projects", "icon": _circle},
-    #         {"text": "Pricing", "route": "pages_pricing", "icon": _circle},
-    #         {"text": "FAQ", "route": "pages_faq", "icon": _circle},
-    #         {
-    #             "text": "Error",
-    #             "icon": _circle,
-    #             "submenu": [
-    #                 {"text": "404", "route": "pages_404", "icon": _circle},
-    #                 {"text": "500", "route": "pages_500", "icon": _circle},
-    #                 {"text": "Maintenance", "route": "pages_maintenance", "icon": _circle},
-    #             ],
-    #         },
-    #     ],
-    # },
-    # --- GateFilter showcase -------------------------------------------------
-    # These items run through the menu's per-request Gate filter. Anonymous
-    # visitors don't see them; log in (admin / adminpass — the staff demo
-    # account) and they appear.
-    # `can` accepts a callable receiving the request, a permission string
-    # (checked via user.has_perm), or a list of either.
-    # {"header": "STAFF ONLY", "can": _is_staff},
-    # {
-    #     "text": "Django Admin",
-    #     "route": "admin:index",
-    #     "icon": "bi bi-shield-lock",
-    #     "can": _is_staff,
-    # },
-    # {
-    #     "text": "Manage Companies",
-    #     "route": "admin:crud_company_changelist",
-    #     "icon": "bi bi-buildings",
-    #     "can": "crud.change_company",  # permission-string flavor
-    # },
-    # {"header": "EXAMPLES"},
-    # {
-    #     "text": "Auth",
-    #     "icon": "bi bi-box-arrow-in-right",
-    #     "submenu": [
-    #         {
-    #             "text": "Version 1",
-    #             "icon": "bi bi-box-arrow-in-right",
-    #             "submenu": [
-    #                 {"text": "Login", "route": "examples_login", "icon": _circle},
-    #                 {"text": "Register", "route": "examples_register", "icon": _circle},
-    #             ],
-    #         },
-    #         {
-    #             "text": "Version 2",
-    #             "icon": "bi bi-box-arrow-in-right",
-    #             "submenu": [
-    #                 {"text": "Login", "route": "examples_login_v2", "icon": _circle},
-    #                 {"text": "Register", "route": "examples_register_v2", "icon": _circle},
-    #             ],
-    #         },
-    #         {"text": "Lockscreen", "route": "examples_lockscreen", "icon": _circle},
-    #     ],
-    # },
-    # {"header": "MULTI LEVEL EXAMPLE"},
-    # {"text": "Level 1", "url": "#", "icon": "bi bi-circle-fill"},
-    # {
-    #     "text": "Level 1",
-    #     "icon": "bi bi-circle-fill",
-    #     "submenu": [
-    #         {"text": "Level 2", "url": "#", "icon": _circle},
-    #         {
-    #             "text": "Level 2",
-    #             "icon": _circle,
-    #             "submenu": [
-    #                 {"text": "Level 3", "url": "#", "icon": "bi bi-record-circle-fill"},
-    #                 {"text": "Level 3", "url": "#", "icon": "bi bi-record-circle-fill"},
-    #                 {"text": "Level 3", "url": "#", "icon": "bi bi-record-circle-fill"},
-    #             ],
-    #         },
-    #         {"text": "Level 2", "url": "#", "icon": _circle},
-    #     ],
-    # },
-    # {"text": "Level 1", "url": "#", "icon": "bi bi-circle-fill"},
-    # {"header": "LABELS"},
-    # {"text": "Important", "url": "#", "icon": "bi bi-circle", "icon_color": "danger"},
-    # {"text": "Warning", "url": "#", "icon": "bi bi-circle", "icon_color": "warning"},
-    # {"text": "Informational", "url": "#", "icon": "bi bi-circle", "icon_color": "info"},
+    {
+        "text": "Customers",
+        "icon": "bi bi-people",
+        "submenu": [
+            {
+                "text": "All Customers",
+                # "route": "customers:list",
+                "icon": _list,
+            },
+            {
+                "text": "Customer Groups",
+                # "route": "customers:groups",
+                "icon": _circle,
+            },
+            {
+                "text": "Credit Accounts",
+                # "route": "customers:credit_accounts",
+                "icon": _circle,
+            },
+        ],
+    },
+
+    # --------------------------------------------------
+    # INVENTORY & PROCUREMENT
+    # --------------------------------------------------
+    {
+        "header": "INVENTORY & PROCUREMENT",
+    },
+    {
+        "text": "Products & Inventory",
+        "icon": "bi bi-boxes",
+        "submenu": [
+            {
+                "text": "All Products",
+                # "route": "products:list",
+                "icon": _list,
+            },
+            {
+                "text": "Categories",
+                # "route": "products:categories",
+                "icon": _circle,
+            },
+            {
+                "text": "Units of Measurement",
+                # "route": "products:units",
+                "icon": _circle,
+            },
+            {
+                "text": "Stock Overview",
+                # "route": "inventory:overview",
+                "icon": _circle,
+            },
+            {
+                "text": "Stock Movements",
+                #"route": "inventory:movements",
+                "icon": _circle,
+            },
+            {
+                "text": "Stock Adjustments",
+                #"route": "inventory:adjustments",
+                "icon": _circle,
+            },
+            {
+                "text": "Stock Transfers",
+                #"route": "inventory:transfers",
+                "icon": _circle,
+            },
+            {
+                "text": "Low Stock",
+                #"route": "inventory:low_stock",
+                "icon": _circle,
+            },
+        ],
+    },
+    {
+        "text": "Purchases",
+        "icon": "bi bi-cart-plus",
+        "submenu": [
+            {
+                "text": "All Purchases",
+                #"route": "purchases:list",
+                "icon": _list,
+            },
+            {
+                "text": "Purchase Orders",
+                #"route": "purchases:orders",
+                "icon": _circle,
+            },
+            {
+                "text": "Goods Received",
+                #"route": "purchases:goods_received",
+                "icon": _circle,
+            },
+            {
+                "text": "Suppliers",
+               # "route": "purchases:suppliers",
+                "icon": _circle,
+            },
+        ],
+    },
+
+    # --------------------------------------------------
+    # FINANCE
+    # --------------------------------------------------
+    {
+        "header": "FINANCE",
+    },
+    {
+        "text": "Payments",
+        "icon": "bi bi-credit-card",
+        "submenu": [
+            {
+                "text": "Transactions",
+                #"route": "payments:transactions",
+                "icon": _circle,
+            },
+            {
+                "text": "Payment Methods",
+                #"route": "payments:methods",
+                "icon": _circle,
+            },
+            {
+                "text": "Reconciliation",
+                #"route": "payments:reconciliation",
+                "icon": _circle,
+            },
+        ],
+    },
+    {
+        "text": "Expenses",
+        "icon": "bi bi-wallet2",
+        "submenu": [
+            {
+                "text": "All Expenses",
+               # "route": "expenses:list",
+                "icon": _circle,
+            },
+            {
+                "text": "Expense Categories",
+               # "route": "expenses:categories",
+                "icon": _circle,
+            },
+        ],
+    },
+    {
+        "text": "Reports & Analytics",
+        "icon": "bi bi-graph-up-arrow",
+        "submenu": [
+            {
+                "text": "Sales Reports",
+               # "route": "reports:sales",
+                "icon": _circle,
+            },
+            {
+                "text": "Inventory Reports",
+
+               # "route": "reports:inventory",
+                "icon": _circle,
+            },
+            {
+                "text": "Purchase Reports",
+                # "route": "reports:purchases",
+                "icon": _circle,
+            },
+            {
+                "text": "Financial Reports",
+                # "route": "reports:financial",
+                "icon": _circle,
+            },
+            {
+                "text": "Tax Reports",
+                # "route": "reports:tax",
+                "icon": _circle,
+            },
+        ],
+    },
+
+    # --------------------------------------------------
+    # ORGANIZATION MANAGEMENT
+    # --------------------------------------------------
+    {
+        "header": "ORGANIZATION",
+    },
+    {
+        "text": "Shops",
+        "icon": "bi bi-shop",
+        "submenu": [
+            {
+                "text": "All Shops",
+                # "route": "shops:list",
+                "icon": _circle,
+            },
+            {
+                "text": "Add Shop",
+                # "route": "shops:create",
+                "icon": _circle,
+            },
+        ],
+    },
+    {
+        "text": "Team & Access",
+        "icon": "bi bi-people-fill",
+        "submenu": [
+            {
+                "text": "Team Members",
+                # "route": "organizations:members",
+                "icon": _circle,
+            },
+            {
+                "text": "Invitations",
+                # "route": "organizations:invitations",
+                "icon": _circle,
+            },
+            {
+                "text": "Roles & Permissions",
+                # "route": "organizations:roles",
+                "icon": _circle,
+            },
+        ],
+    },
+    {
+        "text": "Notifications",
+        # "route": "notifications:list",
+        "icon": "bi bi-bell",
+    },
+    {
+        "text": "Audit Logs",
+        # "route": "audit_logs:list",
+        "icon": "bi bi-journal-text",
+    },
+    {
+        "text": "Settings",
+        "icon": "bi bi-gear",
+        "submenu": [
+            {
+                "text": "Organization Profile",
+                # "route": "organizations:settings",
+                "icon": _circle,
+            },
+            {
+                "text": "Receipt & Invoice",
+                # "route": "shops:document_settings",
+                "icon": _circle,
+            },
+            {
+                "text": "Payment Gateways",
+                # "route": "payments:gateways",
+                "icon": _circle,
+            },
+            {
+                "text": "Tax Configuration",
+                # "route": "organizations:tax_settings",
+                "icon": _circle,
+            },
+        ],
+    },
 ]
+
 
 # --- Topbar dropdown data (mirrors _topbar.astro) ---
 NAVBAR_MESSAGES = {

@@ -10,4 +10,8 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("accounts/", include("allauth.urls")),  # AdminLTE-themed allauth pages
     path("home/", include("home.urls")),
+    # shops app
+    path("shops/", include("shops.urls")),
+    path("sales/", include("sales.urls")),
+    path("customers/", include("customers.urls")),
 ]

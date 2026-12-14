@@ -8,6 +8,7 @@ in the real environment to deploy. With ``DEBUG=False`` the project refuses to
 start (ImproperlyConfigured) unless ``SECRET_KEY`` is set to a real key.
 """
 
+import os
 from pathlib import Path
 
 import environ
@@ -69,7 +70,22 @@ INSTALLED_APPS = [
     "crispy_bootstrap5",
     "allauth",
     "allauth.account",
+    "allauth.socialaccount",
+    "allauth.socialaccount.providers.google",
     "home",
+    "shops",
+    "accs",
+    "inventory",
+    "payments",
+    "products",
+    "reports",
+    "sales",
+    "notifications",
+    "organizations",
+    "purchases",
+    "expenses",
+    "customers",
+    "audit_logs",
 ]
 
 MIDDLEWARE = [
@@ -234,11 +250,27 @@ FORM_RENDERER = "django_adminlte4.forms.AdminLTEFormRenderer"
 CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
 CRISPY_TEMPLATE_PACK = "bootstrap5"
 
-# django-allauth (AdminLTE-themed layouts/elements ship in the package). Mounted
-# at /accounts/ alongside the demo's own auth pages, to showcase the theming.
-ACCOUNT_LOGIN_METHODS = {"username"}
-ACCOUNT_SIGNUP_FIELDS = ["username*", "password1*", "password2*"]
-ACCOUNT_EMAIL_VERIFICATION = "none"
+# django-allauth
+AUTH_USER_MODEL = "accs.User"
+ACCOUNT_USER_MODEL_USERNAME_FIELD = None
+ACCOUNT_USER_MODEL_EMAIL_FIELD = "email"
+ACCOUNT_LOGIN_METHODS = {"email"}
+ACCOUNT_SIGNUP_FIELDS = ["email*", "password1*", "password2*"]
+ACCOUNT_EMAIL_VERIFICATION = "mandatory"
+ACCOUNT_UNIQUE_EMAIL = True
+
+
+# social auth
+
+SOCIALACCOUNT_PROVIDERS = {
+    "google": {
+        "APP": {
+            "client_id": env("GOOGLE_OAUTH2_CLIENT_ID"),
+            "secret": env("GOOGLE_OAUTH2_CLIENT_SECRET"),
+            "key": "",
+        }
+    }
+}
 
 # allauth rate-limits sign-in by client IP and answers 403 ("Unable to determine
 # client IP address") when it cannot find one -- e.g. behind a reverse proxy that
@@ -257,21 +289,11 @@ from config.menu import (
     USERMENU,
 )  # noqa: E402
 
-ADMINLTE = {
-    "title": "DjStarter",
-    "logo": "<b>Dj</b>Starter",
-    "logo_alt_text": "DjStarter",
-    "sidebar_docs_url": None,
-    "menu": ADMINLTE_MENU,
-    # "navbar_messages": NAVBAR_MESSAGES,
-    # "navbar_notifications": NAVBAR_NOTIFICATIONS,
-    "usermenu": USERMENU,
-    "language_switcher": False,  # topbar dropdown -> django.views.i18n.set_language
-    "navbar_search": False,
-    "navbar_fullscreen": True,  # hide/show the fullscreen button in the topbar
-    "footer_left": "DjStarter",
-    "footer_right": "All rights reserved.",
-}
+ADMINLTE = {"title": "DukaZetu",
+            "logo": '<img src="/static/dukazetu/logo_trans.png" alt="DukaZetu" class="brand-image" style="opacity:.8;height: 150px; width: 150px;">',
+            "logo_img": "dukazetu/logo_trans.png", "logo_img_alt": "DukaZetu", "logo_alt_text":"DukaZetu","sidebar_docs_url": None,
+            "menu": ADMINLTE_MENU, "usermenu": USERMENU, "language_switcher": False, "navbar_search": False,
+            "navbar_fullscreen": True, "footer_left": "DukaZetu &copy; 2026", "footer_right": "All rights reserved.",
+            "assets_mode": "static"}
 
 
-ADMINLTE["assets_mode"] = "static"

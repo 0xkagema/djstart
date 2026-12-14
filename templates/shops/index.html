@@ -1,0 +1,26 @@
+{% extends "base.html" %} {% load static %}
+
+{% block content %}
+
+
+{% if shops %}
+<div class="row">
+    {% for shop in shops %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ shop.name }}</h5>
+                <p class="card-text">{{ shop.description }}</p>
+                <a href="{% url 'shops:shop_detail' shop.id %}" class="btn btn-primary">View Details</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+{# no shops available #}
+{# proceed to create a new shop #}
+<a href="{% url 'shops:create_shop' %}" class="btn btn-success">Create New Shop</a>
+{% endif %}
+
+{% endblock %}
