@@ -22,6 +22,7 @@ dependencies = [
     "django-vite>=3.2.0",
     "gunicorn>=27.0.1",
     "pillow>=13.0.0",
+    "psycopg2-binary>=2.9.13",
     "whitenoise>=6.12.0",
 ]
 
@@ -33,4 +34,4 @@ requires = ["uv_build>=0.12.10,<0.13.0"]
 build-backend = "uv_build"
 
 [tool.uv.sources]
-adminlte-django = { path = "/home/kagema/Desktop/Coding/adminlte-django" }
+adminlte-django = { path = "/home/neo/Desktop/magenta/adminlte-django" }
