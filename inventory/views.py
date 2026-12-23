@@ -38,7 +38,7 @@ def overview(request):
     org = tenant["current_organization"]
     shop = tenant["current_shop"]
 
-    form = ShopProductForm(request.POST or None, organization=org)
+    form = ShopProductForm(request.POST or None, organization=org,)
     if request.method == "POST" and shop and form.is_valid():
         sp, created = ShopProduct.objects.update_or_create(
             shop=shop,

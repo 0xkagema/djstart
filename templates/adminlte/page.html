@@ -1,6 +1,9 @@
 {% extends "adminlte/master.html" %}
-{% load adminlte %}
+{% load adminlte static %}
+{% block extra_css %}
+     <link rel="manifest" href="{%static 'dukazetu/manifest.json'%}">
 
+{% endblock %}
 {% block content_header %}
     <div class="app-content-header {{ adminlte.classes_content_header }}">
         <div class="container-fluid">

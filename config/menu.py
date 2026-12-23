@@ -7,6 +7,7 @@ client-side after HTMX navigation/history restore.
 
 _circle = "bi bi-circle"
 _list = "bi bi-justify-right"
+_add = "bi bi-plus-circle"
 
 
 def _is_staff(request) -> bool:
@@ -255,7 +256,7 @@ ADMINLTE_MENU = [
             {
                 "text": "Add Shop",
                 "route": "shops:create_shop",
-                "icon": _circle,
+                "icon": _add,
             },
         ],
     },
@@ -266,17 +267,17 @@ ADMINLTE_MENU = [
             {
                 "text": "Team Members",
                 "route": "organizations:members",
-                "icon": _circle,
+                "icon": "bi bi-people",
             },
             {
                 "text": "Invitations",
                 "route": "organizations:invitations",
-                "icon": _circle,
+                "icon": "bi bi-envelope",
             },
             {
                 "text": "Roles & Permissions",
                 "route": "organizations:roles",
-                "icon": _circle,
+                "icon": "bi bi-shield-lock",
             },
         ],
     },

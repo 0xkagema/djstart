@@ -23,3 +23,9 @@ db.sqlite3
 
 ## staticfiles
 staticfiles/
+
+
+#uploaded media
+media/
+shop_logos/
+organization_logos/

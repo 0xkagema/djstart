@@ -18,6 +18,8 @@ class ShopProductForm(forms.ModelForm):
 
     def __init__(self, *args, organization=None, **kwargs):
         super().__init__(*args, **kwargs)
+        # if shop is supplied, if there is a shopproduct for that shop, then the product field should only show products that are not already assigned to that shop
+        
         if organization is not None:
             self.fields["product"].queryset = Product.objects.filter(
                 organization=organization,

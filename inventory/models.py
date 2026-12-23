@@ -20,6 +20,8 @@ class ShopProduct(TimestampedModel):
                 fields=["shop", "product"], name="unique_shop_product"
             )
         ]
+    def __str__(self):
+        return f"{self.product.name} - {self.shop.name}"
 
 
 class StockMovement(TimestampedModel):
@@ -41,3 +43,7 @@ class StockMovement(TimestampedModel):
     reference = models.CharField(max_length=100, blank=True)
 
     created_by = models.ForeignKey("accs.User", on_delete=models.PROTECT)
+
+
+    def __str__(self):
+        return f"{self.movement_type} - {self.quantity} - {self.shop_product.product.name}"
