@@ -1,0 +1,29 @@
+{% load static i18n adminlte %}
+<title hx-swap-oob="true">{% block title %}{% block page_title_text %}DukaZetu{% endblock %} | DukaZetu{% endblock %}</title>
+
+<div class="app-content-header {{ adminlte.classes_content_header }}">
+    <div class="container-fluid">
+        <div class="dz-page-header">
+            <div>
+                <h3 class="mb-1">{% block page_title %}{% endblock %}</h3>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0 small">
+                        {% block breadcrumb %}{% adminlte_breadcrumb %}{% endblock %}
+                    </ol>
+                </nav>
+            </div>
+            <div class="dz-page-actions">
+                {% block page_actions %}{% endblock %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="app-content {{ adminlte.classes_content }}">
+    <div class="container-fluid">
+        {% block messages %}{% include "adminlte/partials/messages.html" %}{% endblock %}
+        {% block content %}{% endblock %}
+    </div>
+</div>
+
+{% block extra_js %}{% endblock %}

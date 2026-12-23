@@ -1,0 +1,19 @@
+{% extends base_template|default:"base.html" %}
+{% load i18n %}
+
+{% block page_title_text %}{% trans "Payment Reconciliation" %}{% endblock %}
+{% block page_title %}{% trans "Reconciliation" %}{% endblock %}
+
+{% block breadcrumb %}
+<li class="breadcrumb-item"><a href="{% url 'home:index' %}" hx-get="{% url 'home:index' %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true">{% trans "Home" %}</a></li>
+<li class="breadcrumb-item"><a href="{% url 'payments:transactions' %}" hx-get="{% url 'payments:transactions' %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true">{% trans "Payments" %}</a></li>
+<li class="breadcrumb-item active" aria-current="page">{% trans "Reconciliation" %}</li>
+{% endblock %}
+
+{% block content %}
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        {% component "dz_empty_state" icon="bi-check2-all" title="Reconciliation not yet configured" message="Match settlement statements against POS transactions once payment transaction tracking is implemented." / %}
+    </div>
+</div>
+{% endblock %}

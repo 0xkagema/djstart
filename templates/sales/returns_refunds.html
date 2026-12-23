@@ -1,7 +1,19 @@
-{% extends "base.html" %} {% load static %}
+{% extends base_template|default:"base.html" %}
+{% load i18n %}
+
+{% block page_title_text %}{% trans "Returns & Refunds" %}{% endblock %}
+{% block page_title %}{% trans "Returns & Refunds" %}{% endblock %}
+
+{% block breadcrumb %}
+<li class="breadcrumb-item"><a href="{% url 'home:index' %}" hx-get="{% url 'home:index' %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true">{% trans "Home" %}</a></li>
+<li class="breadcrumb-item"><a href="{% url 'sales:list' %}" hx-get="{% url 'sales:list' %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true">{% trans "Sales" %}</a></li>
+<li class="breadcrumb-item active" aria-current="page">{% trans "Returns & Refunds" %}</li>
+{% endblock %}
 
 {% block content %}
-
-<h2>Returns & Refunds</h2>
-
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        {% component "dz_empty_state" icon="bi-arrow-return-left" title="Returns & Refunds module not yet configured" message="Customer return and refund workflows will appear here once the corresponding models are added." / %}
+    </div>
+</div>
 {% endblock %}

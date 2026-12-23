@@ -1,0 +1,85 @@
+{% load static i18n component_tags adminlte django_htmx %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'en' }}" dir="{% if adminlte.layout_rtl %}rtl{% else %}ltr{% endif %}"{% if adminlte.dark_mode %} data-bs-theme="dark"{% endif %}>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="htmx-config" content='{"historyCacheSize": 20, "refreshOnHistoryMiss": true, "defaultSwapStyle": "innerHTML"}'>
+    {% block meta %}{% endblock %}
+
+    <title>{% block title %}{% adminlte_title %}{% endblock %}</title>
+
+    {% block adminlte_css %}{% endblock %}
+
+    {% block adminlte_assets %}
+    {% if adminlte.assets_mode == "static" %}
+    {% include "adminlte/partials/_assets_prebuilt.html" %}
+    {% else %}
+    {% include "adminlte/partials/_assets_vite.html" %}
+    {% endif %}
+    {% endblock %}
+
+    <link rel="stylesheet" href="{% static 'dukazetu/app.css' %}">
+    {% component_css_dependencies %}
+    {% block extra_css %}{% endblock %}
+
+    {% htmx_script %}
+</head>
+
+<body class="{% block body_class %}{% adminlte_body_classes %}{% endblock %}"
+    hx-headers='{"x-csrftoken": "{{ csrf_token }}"}'>
+    <div id="dz-htmx-indicator" class="dz-htmx-indicator" aria-hidden="true"></div>
+    {% if adminlte.preloader %}{% include "adminlte/partials/preloader.html" %}{% endif %}
+
+    <div class="app-wrapper">
+        {% include "adminlte/partials/navbar.html" %}
+        {% include "adminlte/partials/sidebar.html" %}
+
+        <main id="main-content" class="app-main" tabindex="-1">
+            {% block content_header %}{% endblock %}
+
+            <div class="app-content {{ adminlte.classes_content }}">
+                <div class="container-fluid">
+                    {% block messages %}{% include "adminlte/partials/messages.html" %}{% endblock %}
+                    {% block content %}{% endblock %}
+                </div>
+            </div>
+        </main>
+
+        {% include "adminlte/partials/footer.html" %}
+    </div>
+
+    {# Shared Bootstrap 5 toast stack #}
+    <div id="dz-toast-container" class="toast-container position-fixed bottom-0 end-0 p-3" aria-live="polite" aria-atomic="true"></div>
+
+    {# Shared HTMX modal shell #}
+    <div class="modal fade" id="dz-modal" tabindex="-1" aria-hidden="true">
+        <div id="dz-modal-dialog" class="modal-dialog modal-dialog-centered modal-lg"></div>
+    </div>
+
+    {# Shared confirmation modal for data-confirm / hx-confirm #}
+    <div class="modal fade" id="dz-confirm-modal" tabindex="-1" aria-labelledby="dzConfirmModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="dzConfirmModalLabel">
+                        <i class="bi bi-question-circle text-warning me-2"></i>{% trans "Confirm action" %}
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+                </div>
+                <div class="modal-body" data-dz-confirm-message>{% trans "Are you sure you want to continue?" %}</div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+                    <button type="button" class="btn btn-danger btn-sm" data-dz-confirm-ok>{% trans "Confirm" %}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% component_js_dependencies %}
+    <script src="{% static 'dukazetu/app.js' %}" defer></script>
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

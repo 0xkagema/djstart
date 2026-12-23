@@ -1,0 +1,106 @@
+{% extends base_template|default:"base.html" %}
+{% load i18n %}
+
+{% block page_title_text %}{{ shop.name }}{% endblock %}
+{% block page_title %}{{ shop.name }}{% endblock %}
+
+{% block breadcrumb %}
+<li class="breadcrumb-item"><a href="{% url 'home:index' %}" hx-get="{% url 'home:index' %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true">{% trans "Home" %}</a></li>
+<li class="breadcrumb-item"><a href="{% url 'shops:shops_list' %}" hx-get="{% url 'shops:shops_list' %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true">{% trans "Shops" %}</a></li>
+<li class="breadcrumb-item active" aria-current="page">{{ shop.name }}</li>
+{% endblock %}
+
+{% block page_actions %}
+<form method="post" action="{% url 'shops:switch_shop' %}" class="d-inline m-0">
+    {% csrf_token %}
+    <input type="hidden" name="shop" value="{{ shop.id }}">
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <button type="submit" class="btn btn-outline-success btn-sm"{% if current_shop and current_shop.id == shop.id %} disabled{% endif %}>
+        <i class="bi bi-check2-circle me-1"></i>
+        {% if current_shop and current_shop.id == shop.id %}{% trans "Active Shop" %}{% else %}{% trans "Set Active" %}{% endif %}
+    </button>
+</form>
+<a href="{% url 'shops:shop_document_settings' shop.id %}" class="btn btn-outline-secondary btn-sm"
+   hx-get="{% url 'shops:shop_document_settings' shop.id %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true">
+    <i class="bi bi-receipt-cutoff me-1"></i>{% trans "Receipt Settings" %}
+</a>
+<a href="{% url 'shops:edit_shop' shop.id %}" class="btn btn-primary btn-sm"
+   hx-get="{% url 'shops:edit_shop' shop.id %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true">
+    <i class="bi bi-pencil me-1"></i>{% trans "Edit Shop" %}
+</a>
+{% endblock %}
+
+{% block content %}
+<div class="row g-3 mb-4">
+    <div class="col-12 col-sm-6 col-md-4">
+        {% url 'inventory:overview' as inv_url %}
+        {% component "dz_stat_card" label="Stocked Products" value=product_count icon="bi-boxes" theme="info" url=inv_url / %}
+    </div>
+    <div class="col-12 col-sm-6 col-md-4">
+        {% url 'sales:list' as sales_url %}
+        {% component "dz_stat_card" label="Recorded Sales" value=sales_count icon="bi-receipt" theme="success" url=sales_url / %}
+    </div>
+    <div class="col-12 col-sm-6 col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body d-flex align-items-center justify-content-between">
+                <div>
+                    <div class="text-body-secondary small">{% trans "Status" %}</div>
+                    <div class="mt-1">
+                        {% if shop.is_active %}{% component "dz_status_badge" status="active" / %}{% else %}{% component "dz_status_badge" status="inactive" / %}{% endif %}
+                    </div>
+                </div>
+                <i class="bi bi-shop fs-2 text-body-secondary"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-12 col-lg-7">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-transparent">
+                <h5 class="card-title mb-0"><i class="bi bi-info-circle me-2 text-primary"></i>{% trans "Contact & Location" %}</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4 text-body-secondary">{% trans "Organization" %}</dt>
+                    <dd class="col-sm-8">{{ shop.org.name }}</dd>
+                    <dt class="col-sm-4 text-body-secondary">{% trans "Address" %}</dt>
+                    <dd class="col-sm-8">{{ shop.address|default:"—" }}</dd>
+                    <dt class="col-sm-4 text-body-secondary">{% trans "Phone" %}</dt>
+                    <dd class="col-sm-8">{{ shop.phone_number|default:"—" }}</dd>
+                    <dt class="col-sm-4 text-body-secondary">{% trans "Email" %}</dt>
+                    <dd class="col-sm-8">{{ shop.email|default:"—" }}</dd>
+                    <dt class="col-sm-4 text-body-secondary">{% trans "Website" %}</dt>
+                    <dd class="col-sm-8">{% if shop.website %}<a href="{{ shop.website }}" target="_blank" rel="noopener">{{ shop.website }}</a>{% else %}—{% endif %}</dd>
+                    <dt class="col-sm-4 text-body-secondary">{% trans "Created" %}</dt>
+                    <dd class="col-sm-8 mb-0">{{ shop.created_at|date:"M j, Y H:i" }}</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-lg-5">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0"><i class="bi bi-receipt me-2 text-success"></i>{% trans "Document Settings" %}</h5>
+                <a href="{% url 'shops:shop_document_settings' shop.id %}" class="btn btn-sm btn-outline-secondary"
+                   hx-get="{% url 'shops:shop_document_settings' shop.id %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true">
+                    {% trans "Configure" %}
+                </a>
+            </div>
+            <div class="card-body small">
+                <dl class="row mb-0">
+                    <dt class="col-5 text-body-secondary">{% trans "Currency" %}</dt>
+                    <dd class="col-7">{{ doc_settings.currency_code|default:"—" }}</dd>
+                    <dt class="col-5 text-body-secondary">{% trans "Receipt Prefix" %}</dt>
+                    <dd class="col-7">{{ doc_settings.receipt_prefix|default:"RCP-" }}</dd>
+                    <dt class="col-5 text-body-secondary">{% trans "Invoice Prefix" %}</dt>
+                    <dd class="col-7">{{ doc_settings.invoice_prefix|default:"INV-" }}</dd>
+                    <dt class="col-5 text-body-secondary">{% trans "Tax PIN" %}</dt>
+                    <dd class="col-7 mb-0">{{ doc_settings.tax_pin|default:"—" }}</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends base_template|default:"base.html" %}
+{% load i18n %}
+
+{% block page_title_text %}{% trans "Stock Transfers" %}{% endblock %}
+{% block page_title %}{% trans "Stock Transfers" %}{% endblock %}
+
+{% block breadcrumb %}
+<li class="breadcrumb-item"><a href="{% url 'home:index' %}" hx-get="{% url 'home:index' %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true">{% trans "Home" %}</a></li>
+<li class="breadcrumb-item"><a href="{% url 'inventory:overview' %}" hx-get="{% url 'inventory:overview' %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true">{% trans "Inventory" %}</a></li>
+<li class="breadcrumb-item active" aria-current="page">{% trans "Transfers" %}</li>
+{% endblock %}
+
+{% block content %}
+{% include "partials/no_shop_banner.html" %}
+<div class="alert alert-light border small mb-3">
+    <i class="bi bi-info-circle me-1 text-primary"></i>
+    {% trans "Inter-shop transfer workflows will be built on top of transfer_in / transfer_out stock movements. Existing transfer ledger entries for the active shop are shown below." %}
+</div>
+{% include "partials/table_container.html" with table=table %}
+{% endblock %}

@@ -1,0 +1,145 @@
+/* DukaZetu POS — lightweight AdminLTE 4 enhancements */
+
+/* Top HTMX navigation progress bar */
+.dz-htmx-indicator {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 2000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  background: transparent;
+}
+
+.dz-htmx-indicator.htmx-request {
+  opacity: 1;
+}
+
+.dz-htmx-indicator::before {
+  content: "";
+  display: block;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--bs-primary), var(--bs-info));
+  animation: dz-progress-slide 1s ease-in-out infinite;
+}
+
+@keyframes dz-progress-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+/* Inline spinner shown only during HTMX requests */
+.htmx-indicator {
+  display: none;
+}
+
+.htmx-request .htmx-indicator,
+.htmx-request.htmx-indicator {
+  display: inline-block;
+}
+
+/* Smooth content swap */
+#main-content.htmx-swapping {
+  opacity: 0.65;
+  transition: opacity 0.12s ease-out;
+}
+
+#main-content {
+  transition: opacity 0.15s ease-in;
+}
+
+/* Empty state card */
+.dz-empty-state {
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+.dz-empty-state-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  font-size: 1.75rem;
+  margin-bottom: 1rem;
+  background-color: var(--bs-secondary-bg);
+  color: var(--bs-secondary-color);
+}
+
+/* Compact page header actions */
+.dz-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.dz-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Filter bar card */
+.dz-filter-bar .form-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--bs-secondary-color);
+  margin-bottom: 0.25rem;
+}
+
+/* Sidebar brand logo restraint */
+.sidebar-brand .brand-image {
+  max-height: 33px;
+  width: auto;
+}
+
+/* POS workspace */
+.dz-pos-products {
+  max-height: calc(100vh - 250px);
+  overflow-y: auto;
+}
+
+.dz-pos-cart {
+  position: sticky;
+  top: 4.5rem;
+}
+
+.dz-pos-product-card {
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+
+.dz-pos-product-card:hover {
+  border-color: var(--bs-primary);
+  transform: translateY(-1px);
+}
+
+/* Toast container */
+#dz-toast-container {
+  z-index: 1090;
+}
+
+/* Table row actions */
+.dz-row-actions {
+  white-space: nowrap;
+  width: 1%;
+}
+
+/* Compact stat box icon */
+.small-box .small-box-icon.bi {
+  font-size: 3.5rem;
+  opacity: 0.25;
+}

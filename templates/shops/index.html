@@ -1,26 +1,43 @@
-{% extends "base.html" %} {% load static %}
+{% extends base_template|default:"base.html" %}
+{% load i18n %}
+
+{% block page_title_text %}{% trans "Shops" %}{% endblock %}
+{% block page_title %}{% trans "All Shops" %}{% endblock %}
+
+{% block breadcrumb %}
+<li class="breadcrumb-item"><a href="{% url 'home:index' %}" hx-get="{% url 'home:index' %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true">{% trans "Home" %}</a></li>
+<li class="breadcrumb-item active" aria-current="page">{% trans "Shops" %}</li>
+{% endblock %}
+
+{% block page_actions %}
+<a href="{% url 'shops:create_shop' %}" class="btn btn-primary btn-sm"
+   hx-get="{% url 'shops:create_shop' %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true" hx-indicator="#dz-htmx-indicator">
+    <i class="bi bi-plus-lg me-1"></i>{% trans "Add Shop" %}
+</a>
+{% endblock %}
 
 {% block content %}
+{% include "partials/no_org_banner.html" %}
 
+<div class="row g-3 mb-3">
+    <div class="col-12 col-sm-6 col-md-4">
+        {% component "dz_stat_card" label="Total Shops" value=shops_count icon="bi-shop" theme="primary" / %}
+    </div>
+    <div class="col-12 col-sm-6 col-md-4">
+        {% component "dz_stat_card" label="Active Shops" value=active_count icon="bi-check-circle" theme="success" / %}
+    </div>
+</div>
 
-{% if shops %}
-<div class="row">
-    {% for shop in shops %}
-    <div class="col-md-4 mb-4">
-        <div class="card h-100">
-            <div class="card-body">
-                <h5 class="card-title">{{ shop.name }}</h5>
-                <p class="card-text">{{ shop.description }}</p>
-                <a href="{% url 'shops:shop_detail' shop.id %}" class="btn btn-primary">View Details</a>
-            </div>
+{% include "partials/filter_bar.html" with filter=filter %}
+
+{% if shops_count > 0 %}
+    {% include "partials/table_container.html" with table=table %}
+{% else %}
+    {% url 'shops:create_shop' as create_shop_url %}
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            {% component "dz_empty_state" icon="bi-shop" title="No shops yet" message="Add your first physical shop or branch location to manage inventory and record sales." action_url=create_shop_url action_label="Create New Shop" action_icon="bi-plus-lg" / %}
         </div>
     </div>
-    {% endfor %}
-</div>
-{% else %}
-{# no shops available #}
-{# proceed to create a new shop #}
-<a href="{% url 'shops:create_shop' %}" class="btn btn-success">Create New Shop</a>
 {% endif %}
-
 {% endblock %}

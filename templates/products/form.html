@@ -1,0 +1,39 @@
+{% extends base_template|default:"base.html" %}
+{% load crispy_forms_tags i18n %}
+
+{% block page_title_text %}{% if is_edit %}{% trans "Edit Product" %}{% else %}{% trans "Add Product" %}{% endif %}{% endblock %}
+{% block page_title %}{% if is_edit %}{% trans "Edit Product" %}: {{ product.name }}{% else %}{% trans "Add Product" %}{% endif %}{% endblock %}
+
+{% block breadcrumb %}
+<li class="breadcrumb-item"><a href="{% url 'home:index' %}" hx-get="{% url 'home:index' %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true">{% trans "Home" %}</a></li>
+<li class="breadcrumb-item"><a href="{% url 'products:list' %}" hx-get="{% url 'products:list' %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true">{% trans "Products" %}</a></li>
+<li class="breadcrumb-item active" aria-current="page">{% if is_edit %}{% trans "Edit" %}{% else %}{% trans "New" %}{% endif %}</li>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-transparent">
+                <h5 class="card-title mb-0"><i class="bi bi-box-seam me-2 text-primary"></i>{% trans "Product Information" %}</h5>
+            </div>
+            <div class="card-body">
+                <form method="post"
+                      action="{% if is_edit %}{% url 'products:edit' product.id %}{% else %}{% url 'products:create' %}{% endif %}">
+                    {% csrf_token %}
+                    {{ form|crispy }}
+                    <div class="d-flex gap-2 mt-3">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-lg me-1"></i>{% if is_edit %}{% trans "Save Changes" %}{% else %}{% trans "Create Product" %}{% endif %}
+                        </button>
+                        <a href="{% url 'products:list' %}" class="btn btn-outline-secondary"
+                           hx-get="{% url 'products:list' %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true">
+                            {% trans "Cancel" %}
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% load static i18n %}
+{% url 'account_logout' as logout_url %}
+{% url 'account_login' as login_url %}
+{% url 'accs:profile' as profile_url %}
+<li class="nav-item dropdown user-menu">
+    {% if user.is_authenticated %}
+    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+        <i class="bi bi-person-circle fs-6"></i>
+        <span class="d-none d-md-inline ms-1">{{ user.get_full_name|default:user.email }}</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
+        <li class="user-header text-bg-primary d-flex flex-column align-items-center justify-content-center py-3">
+            <div class="rounded-circle bg-white bg-opacity-25 d-flex align-items-center justify-content-center mb-2" style="width:64px;height:64px;">
+                <i class="bi bi-person-fill fs-1 text-white"></i>
+            </div>
+            <p class="mb-0 text-center">
+                <strong>{{ user.get_full_name|default:user.email }}</strong>
+                <small class="d-block opacity-75">{{ user.email }}</small>
+                {% if current_membership %}
+                <small class="d-block opacity-75">{{ current_membership.role.name }}{% if current_organization %} &middot; {{ current_organization.name }}{% endif %}</small>
+                {% endif %}
+            </p>
+        </li>
+        <li class="user-footer d-flex justify-content-between gap-2">
+            <a href="{{ profile_url|default:'#' }}" class="btn btn-outline-secondary btn-sm"
+               {% if profile_url %}hx-get="{{ profile_url }}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true" hx-indicator="#dz-htmx-indicator"{% endif %}>
+                <i class="bi bi-person-gear me-1"></i>{% trans 'Profile' %}
+            </a>
+            {% if logout_url %}
+            <form method="post" action="{{ logout_url }}" class="d-inline m-0">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-danger btn-sm">
+                    <i class="bi bi-box-arrow-right me-1"></i>{% trans 'Sign out' %}
+                </button>
+            </form>
+            {% endif %}
+        </li>
+    </ul>
+    {% else %}
+    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+        <i class="bi bi-person-circle"></i>
+        <span class="d-none d-md-inline ms-1">{% trans 'Guest' %}</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end">
+        {% if login_url %}
+        <li>
+            <a href="{{ login_url }}" class="dropdown-item">
+                <i class="bi bi-box-arrow-in-right me-2"></i>{% trans 'Sign in' %}
+            </a>
+        </li>
+        {% endif %}
+    </ul>
+    {% endif %}
+</li>

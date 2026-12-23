@@ -1,0 +1,19 @@
+{% extends base_template|default:"base.html" %}
+{% load i18n %}
+
+{% block page_title_text %}{% trans "Customer Groups" %}{% endblock %}
+{% block page_title %}{% trans "Customer Groups" %}{% endblock %}
+
+{% block breadcrumb %}
+<li class="breadcrumb-item"><a href="{% url 'home:index' %}" hx-get="{% url 'home:index' %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true">{% trans "Home" %}</a></li>
+<li class="breadcrumb-item"><a href="{% url 'customers:list' %}" hx-get="{% url 'customers:list' %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true">{% trans "Customers" %}</a></li>
+<li class="breadcrumb-item active" aria-current="page">{% trans "Groups" %}</li>
+{% endblock %}
+
+{% block content %}
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        {% component "dz_empty_state" icon="bi-collection" title="Customer groups not yet configured" message="Segment customers into retail, wholesale, or VIP tiers once customer models are added." / %}
+    </div>
+</div>
+{% endblock %}

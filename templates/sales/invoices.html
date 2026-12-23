@@ -1,7 +1,19 @@
-{% extends "base.html" %} {% load static %}
+{% extends base_template|default:"base.html" %}
+{% load i18n %}
+
+{% block page_title_text %}{% trans "Invoices" %}{% endblock %}
+{% block page_title %}{% trans "Invoices" %}{% endblock %}
+
+{% block breadcrumb %}
+<li class="breadcrumb-item"><a href="{% url 'home:index' %}" hx-get="{% url 'home:index' %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true">{% trans "Home" %}</a></li>
+<li class="breadcrumb-item"><a href="{% url 'sales:list' %}" hx-get="{% url 'sales:list' %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true">{% trans "Sales" %}</a></li>
+<li class="breadcrumb-item active" aria-current="page">{% trans "Invoices" %}</li>
+{% endblock %}
 
 {% block content %}
-
-<h2>Invoices</h2>
-
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        {% component "dz_empty_state" icon="bi-file-earmark-text" title="Invoices module not yet configured" message="Invoice models and billing workflows have not been added yet. Completed POS receipts are available under All Sales." / %}
+    </div>
+</div>
 {% endblock %}

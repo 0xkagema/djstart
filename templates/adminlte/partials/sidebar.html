@@ -1,0 +1,40 @@
+{% load static i18n adminlte %}
+<aside class="app-sidebar {{ adminlte.classes_sidebar }}"{% if adminlte.sidebar_theme == 'dark' %} data-bs-theme="dark"{% endif %}>
+    {# Brand #}
+    <div class="sidebar-brand {{ adminlte.classes_brand }}">
+        <a href="{% url 'home:index' %}" class="brand-link"
+           hx-get="{% url 'home:index' %}"
+           hx-target="#main-content"
+           hx-swap="innerHTML"
+           hx-push-url="true"
+           hx-indicator="#dz-htmx-indicator">
+            {% if adminlte.logo_img %}
+            <img src="{% static adminlte.logo_img %}" alt="{{ adminlte.logo_img_alt }}"
+                class="{{ adminlte.logo_img_class }}">
+            {% endif %}
+            {% if adminlte.logo_alt_text %}
+            <span class="brand-text {{ adminlte.classes_brand_text }}">{{ adminlte.logo_alt_text|default:"DukaZetu" }}</span>
+            {% endif %}
+        </a>
+    </div>
+
+    {# Menu — HTMX-boosted into #main-content so the shell remains mounted #}
+    <div class="sidebar-wrapper">
+        <nav class="mt-2" aria-label="{% trans 'Main navigation' %}">
+            <ul class="nav sidebar-menu flex-column {{ adminlte.classes_sidebar_nav }}"
+                data-lte-toggle="treeview"
+                data-accordion="false"
+                role="menu"
+                id="navigation"
+                hx-boost="true"
+                hx-target="#main-content"
+                hx-swap="innerHTML"
+                hx-push-url="true"
+                hx-indicator="#dz-htmx-indicator">
+                {% for item in adminlte_menu_sidebar %}
+                {% include "adminlte/partials/menu-item.html" with item=item %}
+                {% endfor %}
+            </ul>
+        </nav>
+    </div>
+</aside>

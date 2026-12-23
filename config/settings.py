@@ -55,9 +55,10 @@ INSTALLED_APPS = [
     "django_components",
     # django_adminlte4 must precede django.contrib.admin so its admin/* template
     # overrides (the AdminLTE-themed admin) take loader precedence.
-    "django_adminlte4",
+
     "django.contrib.admin",
     "django.contrib.auth",
+    "django_adminlte4",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.messages",
@@ -130,6 +131,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "django.template.context_processors.i18n",
                 "django_adminlte4.context_processors.adminlte",
+                "shops.context_processors.current_shop_context",
             ],
             "loaders": [
                 (
@@ -297,3 +299,9 @@ ADMINLTE = {"title": "DukaZetu",
             "assets_mode": "static"}
 
 
+
+
+## Background tasks with Celery
+
+CELERY_BROKER_URL = "redis://127.0.0.1:6379/0"
+CELERY_RESULT_BACKEND = "redis://127.0.0.1:6379/0"

@@ -1,0 +1,23 @@
+{% extends base_template|default:"base.html" %}
+{% load i18n %}
+
+{% block page_title_text %}{% trans "Tax Reports" %}{% endblock %}
+{% block page_title %}{% trans "Tax Reports" %}{% endblock %}
+
+{% block breadcrumb %}
+<li class="breadcrumb-item"><a href="{% url 'home:index' %}" hx-get="{% url 'home:index' %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true">{% trans "Home" %}</a></li>
+<li class="breadcrumb-item">{% trans "Reports" %}</li>
+<li class="breadcrumb-item active" aria-current="page">{% trans "Tax Reports" %}</li>
+{% endblock %}
+
+{% block content %}
+{% include "partials/no_org_banner.html" %}
+<div class="row g-3 mb-4">
+    <div class="col-12 col-sm-6 col-md-4">
+        {% component "dz_stat_card" label="Taxable Subtotal" value=tax_summary.taxable_subtotal|floatformat:2 icon="bi-receipt" theme="primary" / %}
+    </div>
+    <div class="col-12 col-sm-6 col-md-4">
+        {% component "dz_stat_card" label="Tax Collected" value=tax_summary.tax_collected|floatformat:2 icon="bi-percent" theme="warning" / %}
+    </div>
+</div>
+{% endblock %}

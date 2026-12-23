@@ -1,0 +1,19 @@
+{% extends "django_tables2/bootstrap5.html" %}
+{% load django_tables2 i18n %}
+{% block table-wrapper %}
+<div class="card border-0 shadow-sm">
+  <div class="card-body p-0 table-responsive">
+    {% block table %}{{ block.super }}{% endblock %}
+  </div>
+  {% if table.page and table.paginator.num_pages > 1 %}
+  <div class="card-footer d-flex flex-wrap align-items-center justify-content-between gap-2 bg-transparent">
+    <div class="small text-body-secondary">
+      {% blocktrans with start=table.page.start_index end=table.page.end_index total=table.paginator.count %}
+        Showing {{ start }}–{{ end }} of {{ total }}
+      {% endblocktrans %}
+    </div>
+    {% block pagination %}{{ block.super }}{% endblock %}
+  </div>
+  {% endif %}
+</div>
+{% endblock table-wrapper %}

@@ -10,6 +10,10 @@ class Category(TimestampedModel):
     parent = models.ForeignKey("self", null=True, blank=True, on_delete=models.SET_NULL)
 
 
+    def __str__(self):
+        return self.name
+
+
 class Product(TimestampedModel):
     organization = models.ForeignKey(
         "organizations.Organization", on_delete=models.CASCADE
@@ -22,3 +26,7 @@ class Product(TimestampedModel):
     barcode = models.CharField(max_length=100, blank=True)
     description = models.TextField(blank=True)
     is_active = models.BooleanField(default=True)
+
+
+    def __str__(self):
+        return self.name

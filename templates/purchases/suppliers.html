@@ -1,0 +1,19 @@
+{% extends base_template|default:"base.html" %}
+{% load i18n %}
+
+{% block page_title_text %}{% trans "Suppliers" %}{% endblock %}
+{% block page_title %}{% trans "Suppliers" %}{% endblock %}
+
+{% block breadcrumb %}
+<li class="breadcrumb-item"><a href="{% url 'home:index' %}" hx-get="{% url 'home:index' %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true">{% trans "Home" %}</a></li>
+<li class="breadcrumb-item"><a href="{% url 'purchases:list' %}" hx-get="{% url 'purchases:list' %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true">{% trans "Purchases" %}</a></li>
+<li class="breadcrumb-item active" aria-current="page">{% trans "Suppliers" %}</li>
+{% endblock %}
+
+{% block content %}
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        {% component "dz_empty_state" icon="bi-truck" title="Suppliers directory not yet configured" message="Supplier models have not been added to the purchases domain yet." / %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends base_template|default:"base.html" %}
+{% load crispy_forms_tags i18n %}
+
+{% block page_title_text %}{% trans "Organization Profile" %}{% endblock %}
+{% block page_title %}{% trans "Organization Profile" %}{% endblock %}
+
+{% block breadcrumb %}
+<li class="breadcrumb-item"><a href="{% url 'home:index' %}" hx-get="{% url 'home:index' %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true">{% trans "Home" %}</a></li>
+<li class="breadcrumb-item">{% trans "Settings" %}</li>
+<li class="breadcrumb-item active" aria-current="page">{% trans "Organization Profile" %}</li>
+{% endblock %}
+
+{% block page_actions %}
+<a href="{% url 'organizations:create' %}" class="btn btn-outline-primary btn-sm"
+   hx-get="{% url 'organizations:create' %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true">
+    <i class="bi bi-plus-lg me-1"></i>{% trans "New Organization" %}
+</a>
+{% endblock %}
+
+{% block content %}
+{% if not organization %}
+    {% url 'organizations:create' as org_create_url %}
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            {% component "dz_empty_state" icon="bi-building" title="No organization selected" message="Create your first organization to configure your business profile and settings." action_url=org_create_url action_label="Create Organization" action_icon="bi-plus-lg" / %}
+        </div>
+    </div>
+{% else %}
+<div class="row g-3">
+    <div class="col-12 col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-transparent">
+                <h5 class="card-title mb-0"><i class="bi bi-building me-2 text-primary"></i>{{ organization.name }}</h5>
+            </div>
+            <div class="card-body">
+                <form method="post" action="{% url 'organizations:settings' %}" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    {{ form|crispy }}
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check-lg me-1"></i>{% trans "Save Profile" %}
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-lg-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-transparent">
+                <h6 class="card-title mb-0">{% trans "Summary" %}</h6>
+            </div>
+            <div class="card-body small">
+                <dl class="row mb-0">
+                    <dt class="col-5 text-body-secondary">{% trans "Slug" %}</dt>
+                    <dd class="col-7"><code>{{ organization.slug }}</code></dd>
+                    <dt class="col-5 text-body-secondary">{% trans "Owner" %}</dt>
+                    <dd class="col-7">{{ organization.owner.email }}</dd>
+                    <dt class="col-5 text-body-secondary">{% trans "Status" %}</dt>
+                    <dd class="col-7">
+                        {% if organization.is_active %}{% component "dz_status_badge" status="active" / %}{% else %}{% component "dz_status_badge" status="inactive" / %}{% endif %}
+                    </dd>
+                    <dt class="col-5 text-body-secondary">{% trans "Created" %}</dt>
+                    <dd class="col-7 mb-0">{{ organization.created_at|date:"M j, Y" }}</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,26 +1,16 @@
-"""1:1 sidebar menu + topbar dropdown data, mirroring the AdminLTE 4 HTML demo
-(`src/html/components/dashboard/_sidenav-demo.astro` and `_topbar.astro`).
+"""Sidebar navigation configuration for DukaZetu POS.
 
-Every internal item uses `route:` (a named URL reversed by HrefFilter) rather
-than a hardcoded path — the Django-idiomatic way; active-state detection still
-works automatically (ActiveFilter derives patterns from the resolved href)."""
-
-from crum import get_current_user
+Every internal item uses `route:` (a named URL reversed by HrefFilter).
+Active-state detection runs per request via ActiveFilter and is also synced
+client-side after HTMX navigation/history restore.
+"""
 
 _circle = "bi bi-circle"
 _list = "bi bi-justify-right"
 
 
-def get_current_user_names():
-    """Get the current user's first and last name."""
-    user = get_current_user()
-    if user:
-        return f"{user.first_name} {user.last_name}"
-    return "Guest"
-
-
 def _is_staff(request) -> bool:
-    """`can` callables receive the current request (GateFilter)."""
+    """Example permission callable for future GateFilter enforcement."""
     return request.user.is_staff
 
 
@@ -30,7 +20,7 @@ ADMINLTE_MENU = [
     # --------------------------------------------------
     {
         "text": "Dashboard",
-        "route": "home:dashboard",
+        "route": "home:index",
         "icon": "bi bi-speedometer2",
     },
 
@@ -42,7 +32,7 @@ ADMINLTE_MENU = [
     },
     {
         "text": "Point of Sale",
-        #"route": "sales:pos",
+        "route": "sales:point_of_sale",
         "icon": "bi bi-cart",
     },
     {
@@ -77,17 +67,17 @@ ADMINLTE_MENU = [
         "submenu": [
             {
                 "text": "All Customers",
-                # "route": "customers:list",
+                "route": "customers:list",
                 "icon": _list,
             },
             {
                 "text": "Customer Groups",
-                # "route": "customers:groups",
+                "route": "customers:groups",
                 "icon": _circle,
             },
             {
                 "text": "Credit Accounts",
-                # "route": "customers:credit_accounts",
+                "route": "customers:credit_accounts",
                 "icon": _circle,
             },
         ],
@@ -105,42 +95,42 @@ ADMINLTE_MENU = [
         "submenu": [
             {
                 "text": "All Products",
-                # "route": "products:list",
+                "route": "products:list",
                 "icon": _list,
             },
             {
                 "text": "Categories",
-                # "route": "products:categories",
+                "route": "products:categories",
                 "icon": _circle,
             },
             {
                 "text": "Units of Measurement",
-                # "route": "products:units",
+                "route": "products:units",
                 "icon": _circle,
             },
             {
                 "text": "Stock Overview",
-                # "route": "inventory:overview",
+                "route": "inventory:overview",
                 "icon": _circle,
             },
             {
                 "text": "Stock Movements",
-                #"route": "inventory:movements",
+                "route": "inventory:movements",
                 "icon": _circle,
             },
             {
                 "text": "Stock Adjustments",
-                #"route": "inventory:adjustments",
+                "route": "inventory:adjustments",
                 "icon": _circle,
             },
             {
                 "text": "Stock Transfers",
-                #"route": "inventory:transfers",
+                "route": "inventory:transfers",
                 "icon": _circle,
             },
             {
                 "text": "Low Stock",
-                #"route": "inventory:low_stock",
+                "route": "inventory:low_stock",
                 "icon": _circle,
             },
         ],
@@ -151,22 +141,22 @@ ADMINLTE_MENU = [
         "submenu": [
             {
                 "text": "All Purchases",
-                #"route": "purchases:list",
+                "route": "purchases:list",
                 "icon": _list,
             },
             {
                 "text": "Purchase Orders",
-                #"route": "purchases:orders",
+                "route": "purchases:orders",
                 "icon": _circle,
             },
             {
                 "text": "Goods Received",
-                #"route": "purchases:goods_received",
+                "route": "purchases:goods_received",
                 "icon": _circle,
             },
             {
                 "text": "Suppliers",
-               # "route": "purchases:suppliers",
+                "route": "purchases:suppliers",
                 "icon": _circle,
             },
         ],
@@ -184,17 +174,17 @@ ADMINLTE_MENU = [
         "submenu": [
             {
                 "text": "Transactions",
-                #"route": "payments:transactions",
+                "route": "payments:transactions",
                 "icon": _circle,
             },
             {
                 "text": "Payment Methods",
-                #"route": "payments:methods",
+                "route": "payments:methods",
                 "icon": _circle,
             },
             {
                 "text": "Reconciliation",
-                #"route": "payments:reconciliation",
+                "route": "payments:reconciliation",
                 "icon": _circle,
             },
         ],
@@ -205,12 +195,12 @@ ADMINLTE_MENU = [
         "submenu": [
             {
                 "text": "All Expenses",
-               # "route": "expenses:list",
+                "route": "expenses:list",
                 "icon": _circle,
             },
             {
                 "text": "Expense Categories",
-               # "route": "expenses:categories",
+                "route": "expenses:categories",
                 "icon": _circle,
             },
         ],
@@ -221,28 +211,27 @@ ADMINLTE_MENU = [
         "submenu": [
             {
                 "text": "Sales Reports",
-               # "route": "reports:sales",
+                "route": "reports:sales",
                 "icon": _circle,
             },
             {
                 "text": "Inventory Reports",
-
-               # "route": "reports:inventory",
+                "route": "reports:inventory",
                 "icon": _circle,
             },
             {
                 "text": "Purchase Reports",
-                # "route": "reports:purchases",
+                "route": "reports:purchases",
                 "icon": _circle,
             },
             {
                 "text": "Financial Reports",
-                # "route": "reports:financial",
+                "route": "reports:financial",
                 "icon": _circle,
             },
             {
                 "text": "Tax Reports",
-                # "route": "reports:tax",
+                "route": "reports:tax",
                 "icon": _circle,
             },
         ],
@@ -260,12 +249,12 @@ ADMINLTE_MENU = [
         "submenu": [
             {
                 "text": "All Shops",
-                # "route": "shops:list",
+                "route": "shops:shops_list",
                 "icon": _circle,
             },
             {
                 "text": "Add Shop",
-                # "route": "shops:create",
+                "route": "shops:create_shop",
                 "icon": _circle,
             },
         ],
@@ -276,29 +265,29 @@ ADMINLTE_MENU = [
         "submenu": [
             {
                 "text": "Team Members",
-                # "route": "organizations:members",
+                "route": "organizations:members",
                 "icon": _circle,
             },
             {
                 "text": "Invitations",
-                # "route": "organizations:invitations",
+                "route": "organizations:invitations",
                 "icon": _circle,
             },
             {
                 "text": "Roles & Permissions",
-                # "route": "organizations:roles",
+                "route": "organizations:roles",
                 "icon": _circle,
             },
         ],
     },
     {
         "text": "Notifications",
-        # "route": "notifications:list",
+        "route": "notifications:list",
         "icon": "bi bi-bell",
     },
     {
         "text": "Audit Logs",
-        # "route": "audit_logs:list",
+        "route": "audit_logs:list",
         "icon": "bi bi-journal-text",
     },
     {
@@ -307,74 +296,28 @@ ADMINLTE_MENU = [
         "submenu": [
             {
                 "text": "Organization Profile",
-                # "route": "organizations:settings",
+                "route": "organizations:settings",
                 "icon": _circle,
             },
             {
                 "text": "Receipt & Invoice",
-                # "route": "shops:document_settings",
+                "route": "shops:document_settings",
                 "icon": _circle,
             },
             {
                 "text": "Payment Gateways",
-                # "route": "payments:gateways",
+                "route": "payments:gateways",
                 "icon": _circle,
             },
             {
                 "text": "Tax Configuration",
-                # "route": "organizations:tax_settings",
+                "route": "organizations:tax_settings",
                 "icon": _circle,
             },
         ],
     },
 ]
 
-
-# --- Topbar dropdown data (mirrors _topbar.astro) ---
-NAVBAR_MESSAGES = {
-    "count": 3,
-    "items": [
-        {
-            "image": "adminlte/img/user1-128x128.jpg",
-            "name": "Brad Diesel",
-            "text": "Call me whenever you can...",
-            "time": "4 Hours Ago",
-            "star": "danger",
-        },
-        {
-            "image": "adminlte/img/user2-160x160.jpg",
-            "name": "John Pierce",
-            "text": "I got your message bro",
-            "time": "4 Hours Ago",
-            "star": "secondary",
-        },
-        {
-            "image": "adminlte/img/user3-128x128.jpg",
-            "name": "Nora Silvester",
-            "text": "The subject goes here",
-            "time": "4 Hours Ago",
-            "star": "warning",
-        },
-    ],
-}
-
-NAVBAR_NOTIFICATIONS = {
-    "count": 15,
-    "items": [
-        {"icon": "bi bi-envelope", "text": "4 new messages", "time": "3 mins"},
-        {"icon": "bi bi-people-fill", "text": "8 friend requests", "time": "12 hours"},
-        {"icon": "bi bi-file-earmark-fill", "text": "3 new reports", "time": "2 days"},
-    ],
-}
-
-USERMENU = {
-    "image": "adminlte/img/user2-160x160.jpg",
-    "name": get_current_user_names(),
-    # "description": "Web Developer",
-    # "since": "Member since Nov. 2023",
-    # "stats": [
-    #     {"label": "Followers", "url": "#"},
-    #     {"label": "Sales", "url": "#"},
-    #     {"label": "Friends", "url": "#"},
-    # ],
-}
+# Dynamic user menu is rendered directly from request.user in
+# templates/adminlte/partials/usermenu.html (no import-time DB access).
+USERMENU = None

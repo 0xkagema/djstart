@@ -1,0 +1,103 @@
+{% load i18n %}
+<div id="pos-cart" class="card border-0 shadow-sm dz-pos-cart">
+    <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
+        <h5 class="card-title mb-0"><i class="bi bi-cart3 me-2 text-primary"></i>{% trans "Current Cart" %}</h5>
+        {% if cart_items %}
+        <form method="post" action="{% url 'sales:pos_cart_clear' %}"
+              hx-post="{% url 'sales:pos_cart_clear' %}"
+              hx-target="#pos-cart"
+              hx-swap="outerHTML">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-link text-danger text-decoration-none p-0">
+                <i class="bi bi-trash me-1"></i>{% trans "Clear" %}
+            </button>
+        </form>
+        {% endif %}
+    </div>
+
+    <div class="card-body p-0" style="max-height: 320px; overflow-y: auto;">
+        {% if cart_items %}
+        <ul class="list-group list-group-flush">
+            {% for item in cart_items %}
+            <li class="list-group-item">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                    <div class="min-w-0">
+                        <div class="fw-medium small text-truncate">{{ item.shop_product.product.name }}</div>
+                        <small class="text-body-secondary">{{ item.unit_price|floatformat:2 }} each</small>
+                    </div>
+                    <span class="fw-semibold small">{{ item.line_total|floatformat:2 }}</span>
+                </div>
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="btn-group btn-group-sm">
+                        <form method="post" action="{% url 'sales:pos_cart_update' item.shop_product.id %}"
+                              hx-post="{% url 'sales:pos_cart_update' item.shop_product.id %}"
+                              hx-target="#pos-cart" hx-swap="outerHTML" class="d-inline">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="dec">
+                            <button type="submit" class="btn btn-outline-secondary btn-sm px-2">&minus;</button>
+                        </form>
+                        <span class="btn btn-light btn-sm px-3 disabled text-body">{{ item.quantity|floatformat:0 }}</span>
+                        <form method="post" action="{% url 'sales:pos_cart_update' item.shop_product.id %}"
+                              hx-post="{% url 'sales:pos_cart_update' item.shop_product.id %}"
+                              hx-target="#pos-cart" hx-swap="outerHTML" class="d-inline">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="inc">
+                            <button type="submit" class="btn btn-outline-secondary btn-sm px-2">+</button>
+                        </form>
+                    </div>
+                    <form method="post" action="{% url 'sales:pos_cart_update' item.shop_product.id %}"
+                          hx-post="{% url 'sales:pos_cart_update' item.shop_product.id %}"
+                          hx-target="#pos-cart" hx-swap="outerHTML" class="d-inline">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="remove">
+                        <button type="submit" class="btn btn-sm btn-link text-danger p-0" aria-label="{% trans 'Remove item' %}">
+                            <i class="bi bi-x-lg"></i>
+                        </button>
+                    </form>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <div class="p-4 text-center text-body-secondary small">
+            <i class="bi bi-cart d-block fs-2 mb-2 opacity-50"></i>
+            {% trans "Tap a product to add it to the cart." %}
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="card-footer bg-transparent">
+        <div class="d-flex justify-content-between small mb-1">
+            <span class="text-body-secondary">{% trans "Subtotal" %}</span>
+            <span>{{ subtotal|floatformat:2 }}</span>
+        </div>
+        <div class="d-flex justify-content-between small mb-1">
+            <span class="text-body-secondary">{% trans "Discount" %}</span>
+            <span>0.00</span>
+        </div>
+        <div class="d-flex justify-content-between small mb-2">
+            <span class="text-body-secondary">{% trans "Tax" %} ({{ tax_rate_pct }}%)</span>
+            <span>{{ tax_amount|floatformat:2 }}</span>
+        </div>
+        <div class="d-flex justify-content-between fw-bold fs-5 border-top pt-2 mb-3">
+            <span>{% trans "Total" %}</span>
+            <span class="text-primary">{{ total|floatformat:2 }}</span>
+        </div>
+
+        <form method="post" action="{% url 'sales:pos_checkout' %}">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label class="form-label small text-body-secondary mb-1">{% trans "Payment Method" %}</label>
+                <select name="payment_method" class="form-select form-select-sm">
+                    <option value="cash">{% trans "Cash" %}</option>
+                    <option value="mpesa">{% trans "M-Pesa" %}</option>
+                    <option value="card">{% trans "Card" %}</option>
+                    <option value="bank">{% trans "Bank Transfer" %}</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-success w-100 fw-semibold"{% if not cart_items or not current_shop %} disabled{% endif %}>
+                <i class="bi bi-check-circle me-1"></i>{% trans "Complete Sale" %}
+            </button>
+        </form>
+    </div>
+</div>

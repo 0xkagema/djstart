@@ -1,0 +1,75 @@
+{% extends base_template|default:"base.html" %}
+{% load i18n %}
+
+{% block page_title_text %}{% trans "Sale Receipt" %} {{ sale.receipt_number }}{% endblock %}
+{% block page_title %}{% trans "Receipt" %} {{ sale.receipt_number }}{% endblock %}
+
+{% block breadcrumb %}
+<li class="breadcrumb-item"><a href="{% url 'home:index' %}" hx-get="{% url 'home:index' %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true">{% trans "Home" %}</a></li>
+<li class="breadcrumb-item"><a href="{% url 'sales:list' %}" hx-get="{% url 'sales:list' %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true">{% trans "Sales" %}</a></li>
+<li class="breadcrumb-item active" aria-current="page">{{ sale.receipt_number }}</li>
+{% endblock %}
+
+{% block page_actions %}
+<button type="button" class="btn btn-outline-secondary btn-sm" onclick="window.print()">
+    <i class="bi bi-printer me-1"></i>{% trans "Print" %}
+</button>
+<a href="{% url 'sales:point_of_sale' %}" class="btn btn-primary btn-sm"
+   hx-get="{% url 'sales:point_of_sale' %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true">
+    <i class="bi bi-cart me-1"></i>{% trans "New Sale" %}
+</a>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="mb-0">{{ sale.shop.name }}</h5>
+                    <small class="text-body-secondary">{{ sale.created_at|date:"M j, Y H:i" }}</small>
+                </div>
+                <span class="badge text-bg-success fs-6">{{ sale.receipt_number }}</span>
+            </div>
+            <div class="card-body p-0">
+                <table class="table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>{% trans "Item" %}</th>
+                            <th>{% trans "SKU" %}</th>
+                            <th class="text-end">{% trans "Qty" %}</th>
+                            <th class="text-end">{% trans "Unit Price" %}</th>
+                            <th class="text-end">{% trans "Line Total" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in sale.items.all %}
+                        <tr>
+                            <td class="fw-medium">{{ item.product_name }}</td>
+                            <td class="small text-body-secondary">{{ item.sku|default:"—" }}</td>
+                            <td class="text-end">{{ item.quantity }}</td>
+                            <td class="text-end">{{ item.unit_price|floatformat:2 }}</td>
+                            <td class="text-end fw-semibold">{{ item.line_total|floatformat:2 }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="4" class="text-end text-body-secondary">{% trans "Subtotal" %}</td>
+                            <td class="text-end">{{ sale.subtotal|floatformat:2 }}</td>
+                        </tr>
+                        <tr>
+                            <td colspan="4" class="text-end text-body-secondary">{% trans "Tax" %}</td>
+                            <td class="text-end">{{ sale.tax_amount|floatformat:2 }}</td>
+                        </tr>
+                        <tr class="table-light">
+                            <td colspan="4" class="text-end fw-bold fs-5">{% trans "Total" %}</td>
+                            <td class="text-end fw-bold fs-5">{{ sale.total|floatformat:2 }}</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

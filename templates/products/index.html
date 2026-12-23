@@ -1,1 +1,50 @@
-{% extends "base.html" %} {% load static %}
+{% extends base_template|default:"base.html" %}
+{% load i18n %}
+
+{% block page_title_text %}{% trans "Products" %}{% endblock %}
+{% block page_title %}{% trans "Product Catalogue" %}{% endblock %}
+
+{% block breadcrumb %}
+<li class="breadcrumb-item"><a href="{% url 'home:index' %}" hx-get="{% url 'home:index' %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true">{% trans "Home" %}</a></li>
+<li class="breadcrumb-item active" aria-current="page">{% trans "Products" %}</li>
+{% endblock %}
+
+{% block page_actions %}
+<a href="{% url 'products:categories' %}" class="btn btn-outline-secondary btn-sm"
+   hx-get="{% url 'products:categories' %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true">
+    <i class="bi bi-tags me-1"></i>{% trans "Categories" %}
+</a>
+<a href="{% url 'products:create' %}" class="btn btn-primary btn-sm"
+   hx-get="{% url 'products:create' %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true">
+    <i class="bi bi-plus-lg me-1"></i>{% trans "Add Product" %}
+</a>
+{% endblock %}
+
+{% block content %}
+{% include "partials/no_org_banner.html" %}
+
+<div class="row g-3 mb-3">
+    <div class="col-12 col-sm-6 col-md-4">
+        {% component "dz_stat_card" label="Total Products" value=products_count icon="bi-box-seam" theme="primary" / %}
+    </div>
+    <div class="col-12 col-sm-6 col-md-4">
+        {% component "dz_stat_card" label="Active Products" value=active_count icon="bi-check-circle" theme="success" / %}
+    </div>
+    <div class="col-12 col-sm-6 col-md-4">
+        {% component "dz_stat_card" label="Categories" value=categories_count icon="bi-tags" theme="info" / %}
+    </div>
+</div>
+
+{% include "partials/filter_bar.html" with filter=filter %}
+
+{% if products_count > 0 %}
+    {% include "partials/table_container.html" with table=table %}
+{% else %}
+    {% url 'products:create' as create_product_url %}
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            {% component "dz_empty_state" icon="bi-box-seam" title="No products in your catalogue" message="Create products once at the organization level, then assign shop-specific pricing and stock in Inventory." action_url=create_product_url action_label="Add First Product" action_icon="bi-plus-lg" / %}
+        </div>
+    </div>
+{% endif %}
+{% endblock %}

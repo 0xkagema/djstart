@@ -1,0 +1,9 @@
+{% load django_tables2 i18n %}
+<div class="dz-table-container" id="{{ table_container_id|default:'table-container' }}"
+     hx-boost="true"
+     hx-target="#{{ table_container_id|default:'table-container' }}"
+     hx-swap="outerHTML"
+     hx-push-url="true"
+     hx-indicator="#dz-htmx-indicator">
+    {% render_table table %}
+</div>

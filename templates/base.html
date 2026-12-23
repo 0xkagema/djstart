@@ -1,6 +1,20 @@
-{% extends "adminlte/page.html" %} {% load static %} {% block page_title %}
-DukaZetu {% endblock %} {% block breadcrumb %}
-<li class="breadcrumb-item"><a href="#">Home</a></li>
-<li class="breadcrumb-item active" aria-current="page">DukaZetu</li>
-{% endblock %} {% block content %} {% endblock content %} {% block extra_js %}
+{% extends "adminlte/page.html" %}
+{% load static i18n %}
+
+{% block title %}{% block page_title_text %}DukaZetu{% endblock %} | DukaZetu{% endblock %}
+
+{% block page_title %}DukaZetu{% endblock %}
+
+{% block breadcrumb %}
+<li class="breadcrumb-item">
+    <a href="{% url 'home:index' %}"
+       hx-get="{% url 'home:index' %}"
+       hx-target="#main-content"
+       hx-swap="innerHTML"
+       hx-push-url="true"
+       hx-indicator="#dz-htmx-indicator">{% trans "Home" %}</a>
+</li>
+<li class="breadcrumb-item active" aria-current="page">{% trans "Dashboard" %}</li>
 {% endblock %}
+
+{% block content %}{% endblock %}

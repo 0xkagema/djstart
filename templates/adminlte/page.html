@@ -1,0 +1,22 @@
+{% extends "adminlte/master.html" %}
+{% load adminlte %}
+
+{% block content_header %}
+    <div class="app-content-header {{ adminlte.classes_content_header }}">
+        <div class="container-fluid">
+            <div class="dz-page-header">
+                <div>
+                    <h3 class="mb-1">{% block page_title %}{% endblock %}</h3>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-0 small">
+                            {% block breadcrumb %}{% adminlte_breadcrumb %}{% endblock %}
+                        </ol>
+                    </nav>
+                </div>
+                <div class="dz-page-actions">
+                    {% block page_actions %}{% endblock %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

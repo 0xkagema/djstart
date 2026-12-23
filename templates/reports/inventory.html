@@ -1,0 +1,53 @@
+{% extends base_template|default:"base.html" %}
+{% load i18n %}
+
+{% block page_title_text %}{% trans "Inventory Reports" %}{% endblock %}
+{% block page_title %}{% trans "Inventory Reports" %}{% endblock %}
+
+{% block breadcrumb %}
+<li class="breadcrumb-item"><a href="{% url 'home:index' %}" hx-get="{% url 'home:index' %}" hx-target="#main-content" hx-swap="innerHTML" hx-push-url="true">{% trans "Home" %}</a></li>
+<li class="breadcrumb-item">{% trans "Reports" %}</li>
+<li class="breadcrumb-item active" aria-current="page">{% trans "Inventory Reports" %}</li>
+{% endblock %}
+
+{% block content %}
+{% include "partials/no_shop_banner.html" %}
+<div class="row g-3 mb-4">
+    <div class="col-12 col-sm-6 col-md-4">
+        {% component "dz_stat_card" label="Total Shop SKUs" value=total_skus icon="bi-boxes" theme="primary" / %}
+    </div>
+    <div class="col-12 col-sm-6 col-md-4">
+        {% component "dz_stat_card" label="Low Stock (≤5)" value=low_stock_count icon="bi-exclamation-triangle" theme="warning" / %}
+    </div>
+</div>
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        {% if items %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>{% trans "Product" %}</th>
+                        <th>{% trans "SKU" %}</th>
+                        <th class="text-end">{% trans "Stock On Hand" %}</th>
+                        <th class="text-end">{% trans "Selling Price" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                    <tr>
+                        <td class="fw-medium">{{ item.product.name }}</td>
+                        <td class="small text-body-secondary">{{ item.product.sku }}</td>
+                        <td class="text-end">{{ item.stock_qty }}</td>
+                        <td class="text-end">{{ item.selling_price|floatformat:2 }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            {% component "dz_empty_state" icon="bi-box-seam" title="No inventory data" message="Assign products to the active shop to generate inventory valuation and stock reports." / %}
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
