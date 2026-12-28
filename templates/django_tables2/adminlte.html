@@ -9,7 +9,7 @@
   <div class="card-footer d-flex flex-wrap align-items-center justify-content-between gap-2 bg-transparent">
     <div class="small text-body-secondary">
       {% blocktrans with start=table.page.start_index end=table.page.end_index total=table.paginator.count %}
-        Showing {{ start }}–{{ end }} of {{ total }}
+        Showing {{ start }}-{{ end }} of {{ total }}
       {% endblocktrans %}
     </div>
     {% block pagination %}{{ block.super }}{% endblock %}
