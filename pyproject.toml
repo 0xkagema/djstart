@@ -1,7 +1,7 @@
 [project]
 name = "demo"
 version = "0.1.0"
-description = "the ultimate point of sale and inventory management solution"
+description = "the ultimate starter for django projects with: allauth, bootstrap 5"
 readme = "README.md"
 authors = [
     { name = "0xkagema", email = "reecejames934@gmail.com" }
@@ -15,7 +15,6 @@ dependencies = [
     "django-allauth[socialaccount]>=65.23.1",
     "django-components>=0.152.1",
     "django-crispy-forms>=2.7",
-    "django-crum>=0.7.9",
     "django-environ>=0.14.0",
     "django-filter>=26.2",
     "django-htmx>=1.29.0",
