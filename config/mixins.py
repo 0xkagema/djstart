@@ -1,4 +1,4 @@
-"""Shared model mixins, HTMX rendering helpers, and tenant-scoping utilities."""
+"""Shared model mixins, HTMX rendering helpers"""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from typing import Any
 from django.contrib.auth import get_user_model
 from django.db import models
 from django.http import HttpRequest, HttpResponse
-from django.shortcuts import get_object_or_404, redirect, render
+from django.shortcuts import redirect, render
 from django_htmx.http import HttpResponseClientRedirect
 
 

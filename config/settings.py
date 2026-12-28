@@ -50,6 +50,8 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+
+    ## third party
     "django_vite",
     "django_tables2",
     "django_filters",
@@ -60,17 +62,16 @@ INSTALLED_APPS = [
     "allauth.account",
     "allauth.socialaccount",
     "allauth.socialaccount.providers.google",
-    "home",
 
-    "accs",
-  
+    # local apps
+    "home",
+    "accs",  
     "notifications",
 
 ]
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
-    # WhiteNoise serves compressed, hashed static files in production.
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.locale.LocaleMiddleware",
@@ -99,9 +100,8 @@ WSGI_APPLICATION = "config.wsgi.application"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": ["templates"],
-        # Must be False because django-components requires an explicit loaders list.
-        "APP_DIRS": False,
+        "DIRS": ["templates"],        
+        "APP_DIRS": False,# Must be False because django-components requires an explicit loaders list.
         "OPTIONS": {
             "context_processors": [
                 "django.template.context_processors.debug",
@@ -282,13 +282,22 @@ ADMINLTE = {"title": "DjStart",
 
 ## Background tasks with Celery
 
-CELERY_BROKER_URL = "redis://127.0.0.1:6379/0"
-CELERY_RESULT_BACKEND = "redis://127.0.0.1:6379/0"
+REDIS_URL = env("REDIS_URL", default="redis://127.0.0.1:6379/0")
+
+
+# just redefined for compatibility with celery
+CELERY_BROKER_URL = REDIS_URL
+CELERY_RESULT_BACKEND = REDIS_URL
+
+# other celery settings
+CELERY_TIMEZONE = TIME_ZONE
+CELERY_TASK_TRACK_STARTED = True
+CELERY_TASK_TIME_LIMIT = 30 * 60
 
 
 
 # s3 storage => rustfs via docker
-AWS_STORAGE_BUCKET_NAME = os.getenv("AWS_STORAGE_BUCKET_NAME", "dukazetu")
+AWS_STORAGE_BUCKET_NAME = os.getenv("AWS_STORAGE_BUCKET_NAME", "djstarter")
 AWS_S3_USE_SSL = os.getenv("AWS_S3_USE_SSL", "True").lower() in ("true", "1", "t")
 AWS_S3_CUSTOM_DOMAIN = os.getenv("AWS_S3_CUSTOM_DOMAIN", None)
 AWS_S3_ENDPOINT_URL = os.getenv("AWS_S3_ENDPOINT_URL", None)
