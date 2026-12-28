@@ -1,13 +1,3 @@
-"""Settings for the adminlte-django demo / starter project.
-
-Twelve-factor style: secrets and environment-specific values are read from the
-environment. In development, copy ``.env.example`` to ``.env`` (the local file
-is loaded automatically and git-ignored). Defaults are production-safe — set
-``SECRET_KEY``, ``DEBUG``, ``ALLOWED_HOSTS``, ``DATABASE_URL`` and ``EMAIL_URL``
-in the real environment to deploy. With ``DEBUG=False`` the project refuses to
-start (ImproperlyConfigured) unless ``SECRET_KEY`` is set to a real key.
-"""
-
 import os
 from pathlib import Path
 
@@ -53,9 +43,6 @@ vars().update(env.email_url("EMAIL_URL", default="consolemail://"))
 
 INSTALLED_APPS = [
     "django_components",
-    # django_adminlte4 must precede django.contrib.admin so its admin/* template
-    # overrides (the AdminLTE-themed admin) take loader precedence.
-
     "django.contrib.admin",
     "django.contrib.auth",
     "django_adminlte4",
@@ -74,19 +61,11 @@ INSTALLED_APPS = [
     "allauth.socialaccount",
     "allauth.socialaccount.providers.google",
     "home",
-    "shops",
+
     "accs",
-    "inventory",
-    "payments",
-    "products",
-    "reports",
-    "sales",
+  
     "notifications",
-    "organizations",
-    "purchases",
-    "expenses",
-    "customers",
-    "audit_logs",
+
 ]
 
 MIDDLEWARE = [
@@ -102,7 +81,7 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "allauth.account.middleware.AccountMiddleware",
-    "crum.CurrentRequestUserMiddleware",
+
 ]
 
 AUTHENTICATION_BACKENDS = [
@@ -131,7 +110,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "django.template.context_processors.i18n",
                 "django_adminlte4.context_processors.adminlte",
-                "shops.context_processors.current_shop_context",
+            
             ],
             "loaders": [
                 (
@@ -291,11 +270,11 @@ from config.menu import (
     USERMENU,
 )  # noqa: E402
 
-ADMINLTE = {"title": "DukaZetu",
-            "logo": '<img src="/static/dukazetu/logo_trans.png" alt="DukaZetu" class="brand-image" style="opacity:.8;height: 150px; width: 150px;">',
-            "logo_img": "dukazetu/logo_trans.png", "logo_img_alt": "DukaZetu", "logo_alt_text":"DukaZetu","sidebar_docs_url": None,
+ADMINLTE = {"title": "DjStart",
+            "logo": '<img src="/static/dukazetu/logo_trans.png" alt="DjStart" class="brand-image" style="opacity:.8;height: 150px; width: 150px;">',
+            "logo_img": "dukazetu/logo_trans.png", "logo_img_alt": "DjStart", "logo_alt_text":"DjStart","sidebar_docs_url": None,
             "menu": ADMINLTE_MENU, "usermenu": USERMENU, "language_switcher": False, "navbar_search": False,
-            "navbar_fullscreen": True, "footer_left": "DukaZetu &copy; 2026", "footer_right": "All rights reserved.",
+            "footer_left": "DjStart &copy; 2026", "footer_right": "All rights reserved.",
             "assets_mode": "static"}
 
 

@@ -4,7 +4,7 @@ from django.contrib.auth.decorators import login_required
 from django.urls import reverse
 from django.views.decorators.http import require_http_methods
 
-from config.mixins import attach_toast, get_active_tenant_context, htmx_redirect, render_page
+from config.mixins import attach_toast, htmx_redirect, render_page
 
 from .forms import ProfileForm
 
@@ -22,7 +22,7 @@ def profile(request):
                 {
                     "form": form,
                     "email_addresses": EmailAddress.objects.filter(user=request.user),
-                    "tenant": get_active_tenant_context(request),
+              
                 },
             )
             return attach_toast(response, "Profile updated successfully.", "success")
@@ -36,6 +36,6 @@ def profile(request):
         {
             "form": form,
             "email_addresses": email_addresses,
-            "tenant": get_active_tenant_context(request),
+        
         },
     )

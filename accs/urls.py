@@ -5,5 +5,5 @@ from . import views
 app_name = "accs"
 
 urlpatterns = [
-    path("profile/", views.profile, name="profile"),
+    path("", views.profile, name="profile"),
 ]
