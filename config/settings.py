@@ -198,7 +198,7 @@ STATICFILES_FINDERS = [
 # app-XXXX.<hash>.js while lazily imported chunks import "./app-XXXX.js" — two
 # copies of the app, so every click handler (e.g. the sidebar toggle) fires twice.
 STORAGES = {
-    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "default": {"BACKEND": "storages.backends.s3.S3Storage"},
     "staticfiles": {
         "BACKEND": (
             "django.contrib.staticfiles.storage.StaticFilesStorage"
@@ -305,3 +305,15 @@ ADMINLTE = {"title": "DukaZetu",
 
 CELERY_BROKER_URL = "redis://127.0.0.1:6379/0"
 CELERY_RESULT_BACKEND = "redis://127.0.0.1:6379/0"
+
+
+
+# s3 storage => rustfs via docker
+AWS_STORAGE_BUCKET_NAME = os.getenv("AWS_STORAGE_BUCKET_NAME", "dukazetu")
+AWS_S3_USE_SSL = os.getenv("AWS_S3_USE_SSL", "True").lower() in ("true", "1", "t")
+AWS_S3_CUSTOM_DOMAIN = os.getenv("AWS_S3_CUSTOM_DOMAIN", None)
+AWS_S3_ENDPOINT_URL = os.getenv("AWS_S3_ENDPOINT_URL", None)
+AWS_S3_ACCESS_KEY_ID = os.getenv("AWS_S3_ACCESS_KEY_ID", None)
+AWS_S3_SECRET_ACCESS_KEY = os.getenv("AWS_S3_SECRET_ACCESS_KEY", None)
+AWS_QUERYSTRING_AUTH = True
+AWS_LOCATION = "media"

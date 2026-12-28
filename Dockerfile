@@ -1,9 +1,9 @@
 FROM ubuntu:24.04
 
 # Update packages and install git, then clean up to keep the image small
-RUN apt-get update && apt-get install -y \
-    git \
+RUN apt-get update && apt-get install -y --no-install-recommends git \
     && rm -rf /var/lib/apt/lists/*
+
 
 
 # First, build the application in the `/app` directory.
@@ -11,6 +11,10 @@ FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim AS builder
 ENV UV_COMPILE_BYTECODE=1
 ENV UV_LINK_MODE=copy
 WORKDIR /app
+
+
+RUN apt-get update && apt-get install -y --no-install-recommends git \
+    && rm -rf /var/lib/apt/lists/*
 
 
 COPY pyproject.toml uv.lock ./
@@ -49,3 +53,4 @@ EXPOSE 8000
 
 # Use gunicorn on port 8000
 CMD ["gunicorn", "--bind", ":8000", "--workers", "2", "config.wsgi"]
+# Celery workers

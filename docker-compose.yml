@@ -1,6 +1,8 @@
 services:
   web:
     build: .
+    env_file:
+      - .env
     working_dir: /app
     command: >
       sh -c "python manage.py migrate &&
@@ -31,10 +33,21 @@ services:
 
   db:
     image: postgres:18
+    env_file:
+      - .env
+    networks: 
+      default:
+        aliases:
+          - db
+    restart: always
     volumes:
       - postgres_data:/var/lib/postgresql/data/
     environment:
-      - "POSTGRES_HOST_AUTH_METHOD=trust"
+      - "POSTGRES_DB=${POSTGRES_DB:-dukazetu}"
+      - "POSTGRES_USER=${POSTGRES_USER:-dukazetu}"
+      - "POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-dukazetu123}"
+    ports:
+      - "5432:5432"
     # Nginx for serving static files and as reverse proxy
   nginx:
     image: nginx:stable-alpine
@@ -48,8 +61,41 @@ services:
       - media_volume:/var/www/html/media
     depends_on:
       - web
+      - redis
+      - rustfs
+  redis: 
+    image: redis:latest
+    # do not interfere with the host's redis server
+    ports:
+      - "6379:6379"
+    networks:
+      default:
+        aliases:
+          - redis
+  rustfs:
+    env_file:
+      - .env
+    networks:
+      default:
+        aliases:
+          - rustfs
+    image: rustfs/rustfs:latest
+    ports: ["9000:9000", "9001:9001"]
+    environment:
+      - RUSTFS_ACCESS_KEY=${RUSTFS_ACCESS_KEY:-dukazetu}
+      - RUSTFS_SECRET_KEY=${RUSTFS_SECRET_KEY:-dukazetu123}
+      - RUSTFS_ADDRESS=${RUSTFS_ADDRESS:-:9000}
+      - RUSTFS_CONSOLE_ADDRESS=${RUSTFS_CONSOLE_ADDRESS:-:9001}
+    volumes:
+      - rustfs-data:/data
 
+networks:
+  default:
+    name: dukazetu_default
+
+  # rustfs for s3 storage
 volumes:
   postgres_data:
   static_volume:
   media_volume:
+  rustfs-data:
