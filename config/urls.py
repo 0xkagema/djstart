@@ -9,5 +9,7 @@ urlpatterns = [
     path("", include("home.urls")),
 
     path("notifications/", include("notifications.urls")),
+
+    path("demoapp/", include("demoapp.urls")),
  
 ]

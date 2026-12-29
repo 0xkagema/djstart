@@ -67,6 +67,7 @@ INSTALLED_APPS = [
     "home",
     "accs",  
     "notifications",
+    "demoapp"
 
 ]
 
@@ -286,8 +287,8 @@ REDIS_URL = env("REDIS_URL", default="redis://127.0.0.1:6379/0")
 
 
 # just redefined for compatibility with celery
-CELERY_BROKER_URL = REDIS_URL
-CELERY_RESULT_BACKEND = REDIS_URL
+CELERY_BROKER_URL = env('CELERY_BROKER_URL', default=REDIS_URL)
+CELERY_RESULT_BACKEND = env('CELERY_RESULT_BACKEND', default=REDIS_URL)
 
 # other celery settings
 CELERY_TIMEZONE = TIME_ZONE
