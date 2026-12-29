@@ -88,14 +88,22 @@ services:
       - RUSTFS_CONSOLE_ADDRESS=${RUSTFS_CONSOLE_ADDRESS:-:9001}
     volumes:
       - rustfs-data:/data
+  mailpit:
+    image: axllent/mailpit
+    restart: always
+    volumes:
+      - mailpit-data:/data
+    ports:
+      - "8025:8025"
+      - "1025:1025"
 
 networks:
   default:
-    name: dukazetu_default
+      name: djstart_default
 
-  # rustfs for s3 storage
 volumes:
   postgres_data:
   static_volume:
   media_volume:
+  mailpit-data:
   rustfs-data:
